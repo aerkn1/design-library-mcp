@@ -1,11 +1,12 @@
 """Replay ticket 02 against a compiled snapshot or its offline image."""
+
 import argparse
 import asyncio
 import hashlib
 import json
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 from test_catalog import read_catalog
 
@@ -22,8 +23,11 @@ def verify(tree, snapshot, image):
         assert raw == (snapshot / path).read_bytes()
         if path != "LICENSE":
             assert manifest["files"][path] == hashlib.sha256(raw).hexdigest()
-    command = (["docker", "run", "--rm", "-i", "--network=none", "--read-only", image]
-               if image else [sys.executable, "-m", "design_library.server", str(snapshot)])
+    command = (
+        ["docker", "run", "--rm", "-i", "--network=none", "--read-only", image]
+        if image
+        else [sys.executable, "-m", "design_library.server", str(snapshot)]
+    )
     pages = asyncio.run(read_catalog(command))
     items = [item for page in pages for item in page["items"]]
     assert all(page["snapshot"] == revision for page in pages)
@@ -37,8 +41,17 @@ def verify(tree, snapshot, image):
     stripe = next(i for i in items if i["design"] == "stripe")
     assert stripe["display_name"] == "Stripi-Inspired-design-analysis"
     assert stripe["citation"]["lines"] == [3, 3]
-    print(json.dumps(dict(pages=len(pages), counts=report["counts"], stripe=stripe,
-                          max_estimated_tokens=max(p["estimated_tokens"] for p in pages)), indent=2))
+    print(
+        json.dumps(
+            dict(
+                pages=len(pages),
+                counts=report["counts"],
+                stripe=stripe,
+                max_estimated_tokens=max(p["estimated_tokens"] for p in pages),
+            ),
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -1,14 +1,14 @@
 """Budget complete JSON pages and locate slices in the original Unicode source."""
+
+import json
+import re
 from bisect import bisect_right
 from dataclasses import dataclass
 from functools import cached_property
-import json
-import re
 from urllib.parse import quote, urlencode
 
-
-from .selectors import component_alias, heading_key
 from .paging import PositionCursor, encode_page
+from .selectors import component_alias, heading_key
 
 
 @dataclass(frozen=True)
@@ -33,10 +33,11 @@ class DesignRead:
             self.starts.append(len(text))
 
     def line(self, number):
-        return self.text[self.starts[number - 1]:self.starts[number]]
+        return self.text[self.starts[number - 1] : self.starts[number]]
 
     def match_bounds(self, first, indexed, begin, finish):
         """Convert offsets in an LF-normalized FTS passage into a bounded source excerpt."""
+
         def locate(index):
             line = first + indexed.count("\n", 0, index)
             column = index - indexed.rfind("\n", 0, index) - 1
@@ -90,7 +91,7 @@ class DesignRead:
 
     def plan(self, selectors, full):
         if full:
-            return [Unit("text", "full", 1, len(self.starts)-1)] if self.text else []
+            return [Unit("text", "full", 1, len(self.starts) - 1)] if self.text else []
         units = []
         for key in selectors or ["overview"]:
             if selectors is None and self.overview[0] is not None:
@@ -106,11 +107,12 @@ class DesignRead:
 
     def excerpt(self, unit, start, end):
         first = bisect_right(self.starts, start)
-        last = bisect_right(self.starts, end-1)
+        last = bisect_right(self.starts, end - 1)
         cite = self.snapshot.citation
-        item = dict(design=self.design, section=unit.key, text=self.text[start:end],
-                    citation=cite(self.path, [first,last]))
-        if start != self.starts[first-1] or end != self.starts[last]:
+        item = dict(
+            design=self.design, section=unit.key, text=self.text[start:end], citation=cite(self.path, [first, last])
+        )
+        if start != self.starts[first - 1] or end != self.starts[last]:
             item["fragment"] = {"start": start, "end": end}
         if unit.key in self.sections and self.sections[unit.key]["title"]:
             item["heading"] = self.sections[unit.key]["title"]
@@ -123,9 +125,9 @@ class DesignRead:
             # The section locator still identifies a long heading without repeating it.
             del item["heading"]
         for top, bottom in self.tables:
-            if top+1 < first <= bottom:
-                header = self.text[self.starts[top-1]:self.starts[top+1]]
-                item["table_header"] = {"citation": cite(self.path, [top, top+1])}
+            if top + 1 < first <= bottom:
+                header = self.text[self.starts[top - 1] : self.starts[top + 1]]
+                item["table_header"] = {"citation": cite(self.path, [top, top + 1])}
                 if len(header.encode()) <= 256:
                     item["table_header"]["text"] = header
                 break
@@ -134,9 +136,10 @@ class DesignRead:
             if key.split("/")[-1].split("~")[0] != "known_gaps":
                 continue
             lo, hi = max(first, span["body"]), min(last, span["direct_last"])
-            if lo <= hi and self.text[max(start,self.starts[lo-1]):min(end,self.starts[hi])].strip():
-                gaps.append(dict(kind="source_limitation", design=self.design, section=key,
-                                 citation=cite(self.path, [lo,hi])))
+            if lo <= hi and self.text[max(start, self.starts[lo - 1]) : min(end, self.starts[hi])].strip():
+                gaps.append(
+                    dict(kind="source_limitation", design=self.design, section=key, citation=cite(self.path, [lo, hi]))
+                )
         return item, gaps
 
     def validate_position(self, unit, position):
@@ -170,7 +173,9 @@ class DesignRead:
 
     def page(self, selectors, full, budget, cursor):
         units = self.plan(selectors, full)
-        binding = json.dumps([self.snapshot.cursor_scope, self.snapshot.file_digests[self.path], self.design, selectors, full, budget])
+        binding = json.dumps(
+            [self.snapshot.cursor_scope, self.snapshot.file_digests[self.path], self.design, selectors, full, budget]
+        )
         if full:
             route = "full"
         elif selectors is None:
@@ -193,11 +198,16 @@ class DesignRead:
             if follow and route:
                 params = {"cursor": follow, "max_tokens": budget}
                 uri = f"design://{self.design}/{route}?" + urlencode(params)
-            payload = dict(snapshot=self.snapshot.revision, items=[*items,*extra_items],
-                           gaps=[*gaps,*extra_gaps], truncated=bool(follow),
-                           next_cursor=follow, next_uri=uri)
+            payload = dict(
+                snapshot=self.snapshot.revision,
+                items=[*items, *extra_items],
+                gaps=[*gaps, *extra_gaps],
+                truncated=bool(follow),
+                next_cursor=follow,
+                next_uri=uri,
+            )
             if selectors is None and not full:
-                payload["available_sections"] = [*keys,*extra_keys]
+                payload["available_sections"] = [*keys, *extra_keys]
             encoded = encode_page(payload)
             return encoded if payload["estimated_tokens"] <= budget else None
 
@@ -205,14 +215,19 @@ class DesignRead:
         while index < len(units):
             unit = units[index]
             if unit.kind != "text":
-                missing = [dict(kind="missing_evidence", design=self.design, section=unit.key)] if unit.kind == "missing" else []
+                missing = (
+                    [dict(kind="missing_evidence", design=self.design, section=unit.key)]
+                    if unit.kind == "missing"
+                    else []
+                )
                 inventory = [unit.key] if unit.kind == "inventory" else []
-                candidate = pack(index+1, 0, extra_gaps=missing, extra_keys=inventory)
+                candidate = pack(index + 1, 0, extra_gaps=missing, extra_keys=inventory)
                 if candidate is None:
                     break
                 gaps.extend(missing)
                 keys.extend(inventory)
             else:
+
                 def render(item, limitations, next_position):
                     return pack(index + int(next_position == 0), next_position, [item], limitations)
 
@@ -237,11 +252,11 @@ class DesignRead:
 def largest_fit(lo, hi, render):
     best = None
     while lo <= hi:
-        mid = (lo+hi)//2
+        mid = (lo + hi) // 2
         candidate = render(mid)
         if candidate is None:
-            hi = mid-1
+            hi = mid - 1
         else:
             best = candidate
-            lo = mid+1
+            lo = mid + 1
     return best

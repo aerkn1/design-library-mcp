@@ -1,4 +1,5 @@
 """Measure existing MCP reads on the pinned catalog. Compare page hashes on the same index."""
+
 import argparse
 import asyncio
 import hashlib
@@ -9,7 +10,6 @@ from time import perf_counter
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-
 
 # Each workload includes all continuation pages.
 CASES = {
@@ -35,12 +35,12 @@ async def traverse(client, method, request):
     while True:
         if method == "resource":
             response = await client.read_resource(uri)
-            content, = response.contents
+            (content,) = response.contents
         else:
             response = await client.call_tool(method, arguments)
             if response.isError:
                 raise ValueError(response.content)
-            content, = response.content
+            (content,) = response.content
         data = content.text.encode()
         digest.update(data + b"\n")
         size += len(data)
@@ -56,8 +56,11 @@ async def traverse(client, method, request):
 
 
 async def run(args):
-    command = (["docker", "run", "--rm", "-i", "--network=none", "--read-only", args.image]
-               if args.image else [sys.executable, "-B", "-m", "design_library.server", args.snapshot])
+    command = (
+        ["docker", "run", "--rm", "-i", "--network=none", "--read-only", args.image]
+        if args.image
+        else [sys.executable, "-B", "-m", "design_library.server", args.snapshot]
+    )
     params = StdioServerParameters(command=command[0], args=command[1:])
     samples = {case: [] for case in ["initialize", *CASES]}
     evidence = {}
@@ -65,15 +68,25 @@ async def run(args):
         start = perf_counter()
         async with stdio_client(params) as (r, w), ClientSession(r, w) as client:
             await client.initialize()
-            samples["initialize"].append((perf_counter()-start)*1000)
+            samples["initialize"].append((perf_counter() - start) * 1000)
             for case, (method, request) in CASES.items():
                 start = perf_counter()
                 result = await traverse(client, method, request)
-                samples[case].append((perf_counter()-start)*1000)
+                samples[case].append((perf_counter() - start) * 1000)
                 assert evidence.setdefault(case, result) == result
-    print(json.dumps({case: dict(median_ms=round(statistics.median(values), 2),
-                                 samples_ms=[round(v, 2) for v in values], **evidence.get(case, {}))
-                      for case, values in samples.items()}, indent=2))
+    print(
+        json.dumps(
+            {
+                case: dict(
+                    median_ms=round(statistics.median(values), 2),
+                    samples_ms=[round(v, 2) for v in values],
+                    **evidence.get(case, {}),
+                )
+                for case, values in samples.items()
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -1,7 +1,8 @@
 """Build-time readers for fixture files and immutable Git tree objects."""
-from pathlib import Path
+
 import re
 import subprocess
+from pathlib import Path
 
 
 def regular_bytes(path):
@@ -72,7 +73,9 @@ class PinnedTree:
     def __enter__(self):
         self.batch = subprocess.Popen(
             ["git", "--no-replace-objects", "-C", self.root, "cat-file", "--batch"],
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+        )
         return self
 
     def __exit__(self, exc_type, exc, tb):

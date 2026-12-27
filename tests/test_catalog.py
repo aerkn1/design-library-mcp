@@ -1,9 +1,9 @@
 import asyncio
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 from mcp import ClientSession, StdioServerParameters
@@ -12,8 +12,11 @@ from mcp.shared.exceptions import McpError
 
 
 def build(source, target, label="catalog"):
-    return subprocess.run([sys.executable, "-m", "design_library.build", str(source),
-                           str(target), "--synthetic", label], capture_output=True, text=True)
+    return subprocess.run(
+        [sys.executable, "-m", "design_library.build", str(source), str(target), "--synthetic", label],
+        capture_output=True,
+        text=True,
+    )
 
 
 def test_refresh_and_catalog(tmp_path):
@@ -56,7 +59,7 @@ async def read_catalog(command):
             assert uri not in seen
             seen.add(uri)
             result = await client.read_resource(uri)
-            content, = result.contents
+            (content,) = result.contents
             page = json.loads(content.text)
             assert page["estimated_tokens"] == (len(content.text.encode()) + 3) // 4 <= 1200
             pages.append(page)
@@ -93,8 +96,7 @@ def test_damaged_source_stops_server(tmp_path):
     target = tmp_path / "snapshot"
     assert build(Path("fixtures"), target).returncode == 0
     (target / "design-md/folio/DESIGN.md").write_text("changed")
-    proc = subprocess.run([sys.executable, "-m", "design_library.server", str(target)],
-                          input=b"", capture_output=True)
+    proc = subprocess.run([sys.executable, "-m", "design_library.server", str(target)], input=b"", capture_output=True)
     assert proc.returncode != 0 and proc.stdout == b""
     assert b"Cannot open snapshot" in proc.stderr
 
@@ -103,7 +105,8 @@ def test_partial_metadata_retains_original_and_available_overview(tmp_path):
     source = tmp_path / "source"
     shutil.copytree("fixtures", source)
     for key, frontmatter in [
-        ("tag", "name: !palette red"), ("broken", "colors: ["),
+        ("tag", "name: !palette red"),
+        ("broken", "colors: ["),
         ("alias", "one: &one red\ntwo: *one"),
         ("within-depth", "styles: " + "[" * 47 + "1" + "]" * 47),
         ("over-depth", "styles: " + "[" * 48 + "1" + "]" * 48),
@@ -114,8 +117,12 @@ def test_partial_metadata_retains_original_and_available_overview(tmp_path):
     target = tmp_path / "snapshot"
     assert build(source, target).returncode == 0
     report = json.loads((target / "build-report.json").read_bytes())
-    assert report["partial"] == {"tag": ["unsupported_yaml_alias_or_tag"], "broken": ["malformed_yaml"],
-                                 "alias": ["unsupported_yaml_alias_or_tag"], "over-depth": ["frontmatter_too_deep"]}
+    assert report["partial"] == {
+        "tag": ["unsupported_yaml_alias_or_tag"],
+        "broken": ["malformed_yaml"],
+        "alias": ["unsupported_yaml_alias_or_tag"],
+        "over-depth": ["frontmatter_too_deep"],
+    }
     assert "within-depth" in report["complete"]
     pages = asyncio.run(read_catalog([sys.executable, "-m", "design_library.server", str(target)]))
     assert all(i["sections"] == ["overview"] for p in pages for i in p["items"])
@@ -135,8 +142,7 @@ def test_damaged_database_stops_server(tmp_path):
     target = tmp_path / "snapshot"
     assert build(Path("fixtures"), target).returncode == 0
     (target / "library.sqlite").write_bytes(b"incomplete candidate")
-    proc = subprocess.run([sys.executable, "-m", "design_library.server", str(target)],
-                          input=b"", capture_output=True)
+    proc = subprocess.run([sys.executable, "-m", "design_library.server", str(target)], input=b"", capture_output=True)
     assert proc.returncode != 0 and proc.stdout == b"" and b"Cannot open snapshot" in proc.stderr
 
 

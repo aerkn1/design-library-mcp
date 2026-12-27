@@ -1,20 +1,27 @@
 """Replay Q10–Q12 against a local candidate or its offline image."""
+
 import argparse
 import asyncio
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 
 async def verify(snapshot, image):
-    cmd = (["docker", "run", "--rm", "-i", "--network=none", "--read-only", image]
-           if image else [sys.executable, "-m", "design_library.server", str(snapshot)])
+    cmd = (
+        ["docker", "run", "--rm", "-i", "--network=none", "--read-only", image]
+        if image
+        else [sys.executable, "-m", "design_library.server", str(snapshot)]
+    )
     params = StdioServerParameters(command=cmd[0], args=cmd[1:])
-    cases = [("linear.app", None, "linear.app"), ("navy sticky", None, "notion"),
-             ("near-black canvas", "marketing", "linear.app")]
+    cases = [
+        ("linear.app", None, "linear.app"),
+        ("navy sticky", None, "notion"),
+        ("near-black canvas", "marketing", "linear.app"),
+    ]
     async with stdio_client(params) as (r, w), ClientSession(r, w) as client:
         await client.initialize()
         for query, surface, target in cases:
@@ -26,7 +33,7 @@ async def verify(snapshot, image):
                 text = result.content[0].text
                 page = json.loads(text)
                 assert page["snapshot"] == "990a5dcc995de6690a4af28ad65c2cad0b2eb475"
-                assert page["estimated_tokens"] == (len(text.encode())+3)//4 <= 1200
+                assert page["estimated_tokens"] == (len(text.encode()) + 3) // 4 <= 1200
                 hits.extend(page["items"])
                 pages += 1
                 size += len(text.encode())
@@ -46,17 +53,28 @@ async def verify(snapshot, image):
                 # Check snippet text against the cited original range, including FTS elisions.
                 cite = h["citation"]
                 lo, hi = cite["lines"]
-                source = "\n".join((snapshot / cite["path"]).read_text().splitlines()[lo-1:hi])
+                source = "\n".join((snapshot / cite["path"]).read_text().splitlines()[lo - 1 : hi])
                 assert all(piece in source for piece in h["text"].split("…") if piece)
                 if surface:
                     assert h["surface"] == surface
                     cite = h["surface_citation"]
                     lines = (snapshot / cite["path"]).read_text().splitlines()
                     lo, hi = cite["lines"]
-                    assert "marketing" in " ".join(lines[lo-1:hi]).lower()
-            print(json.dumps(dict(target=target, field=hit["matched_field"], text=hit["text"],
-                                  citation=hit["citation"], pages=pages, bytes=size,
-                                  estimated_tokens=tokens), ensure_ascii=False))
+                    assert "marketing" in " ".join(lines[lo - 1 : hi]).lower()
+            print(
+                json.dumps(
+                    dict(
+                        target=target,
+                        field=hit["matched_field"],
+                        text=hit["text"],
+                        citation=hit["citation"],
+                        pages=pages,
+                        bytes=size,
+                        estimated_tokens=tokens,
+                    ),
+                    ensure_ascii=False,
+                )
+            )
 
 
 if __name__ == "__main__":

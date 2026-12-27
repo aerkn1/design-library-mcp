@@ -26,3 +26,9 @@ The [performance review of completed slices 01–05](../docs/performance.md) rec
 - Complete 06, 07 and 08 before checking the release image (09).
 
 Use narrow fixtures to keep each branch independently verifiable. The full candidate checks in 09 cover everything together. Keep evidence with each ticket and link the final report from the [validation plan](../docs/validation.md).
+
+## Post-MVP maintenance
+
+| Ticket | Status |
+| --- | --- |
+| [10 Check Python code quality in CI](design-library/issues/10-python-quality-checks.md) | done |

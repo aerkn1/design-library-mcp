@@ -1,4 +1,5 @@
 """Exercise the two resource forms advertised but unused by the 20 question requests."""
+
 import argparse
 import asyncio
 import json
@@ -31,7 +32,7 @@ async def run(snapshot, output, image):
                 args["cursor"] = page["next_cursor"]
                 uri = page["next_uri"]
             counts[route] = dict(equivalent_tool=tool, pages=pages, content_equal=True)
-    save(output/"checks.json", counts)
+    save(output / "checks.json", counts)
 
 
 if __name__ == "__main__":

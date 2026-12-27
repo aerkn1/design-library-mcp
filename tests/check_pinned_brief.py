@@ -1,14 +1,14 @@
 """Verify Q18 and Q19 through MCP and reconstruct selected evidence from every page."""
+
 import argparse
 import asyncio
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 from time import perf_counter
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-
 
 TYPOGRAPHY = {"design": "notion", "sections": ["typography"]}
 SEARCH = {"design": "airbnb", "components": ["Search Surface"]}
@@ -19,8 +19,11 @@ AIRBNB = {"design": "airbnb", "paths": [["spacing", "md"]]}
 async def verify(snapshot, image):
     revision = json.loads((snapshot / "manifest.json").read_bytes())["snapshot"]
     assert revision == "990a5dcc995de6690a4af28ad65c2cad0b2eb475"
-    command = (["docker", "run", "--rm", "-i", "--network=none", "--read-only", image]
-               if image else [sys.executable, "-m", "design_library.server", str(snapshot)])
+    command = (
+        ["docker", "run", "--rm", "-i", "--network=none", "--read-only", image]
+        if image
+        else [sys.executable, "-m", "design_library.server", str(snapshot)]
+    )
     params = StdioServerParameters(command=command[0], args=command[1:])
     async with stdio_client(params) as (r, w), ClientSession(r, w) as client:
         await client.initialize()
@@ -34,7 +37,7 @@ async def verify(snapshot, image):
             while True:
                 result = await client.call_tool("compose_design_context", args)
                 assert not result.isError and result.structuredContent is None, result.content
-                content, = result.content
+                (content,) = result.content
                 size = len(content.text.encode())
                 page = json.loads(content.text)
                 assert page["snapshot"] == revision and not page["gaps"]
@@ -61,19 +64,30 @@ async def verify(snapshot, image):
                 assert cite["path"] == f"design-md/{design}/DESIGN.md" and design == refs[hit["reference"]]["design"]
                 source = (snapshot / cite["path"]).read_bytes().decode()
                 first, last = cite["lines"]
-                cited = "".join(source.splitlines(keepends=True)[first-1:last])
+                cited = "".join(source.splitlines(keepends=True)[first - 1 : last])
                 if "text" in hit:
                     assert hit["text"] in cited
                 else:
                     assert hit["raw"] in cited
             for design, first, last in [("airbnb", 464, 469)] + ([("notion", 527, 556)] if case == "Q18" else []):
                 lines = (snapshot / f"design-md/{design}/DESIGN.md").read_bytes().decode().splitlines(keepends=True)
-                assert "".join(h["text"] for h in items if h["design"] == design and "text" in h) == "".join(lines[first-1:last])
+                assert "".join(h["text"] for h in items if h["design"] == design and "text" in h) == "".join(
+                    lines[first - 1 : last]
+                )
             tokens = [(i["design"], i["raw"], i["citation"]["lines"]) for i in items if "raw" in i]
             expected = [("linear.app", "16px", [125, 125])]
             assert tokens == (expected if case == "Q18" else expected + [("airbnb", "12px", [155, 155])])
-            print(case, len(sizes), "pages,", sum(sizes), "bytes,", sum((s+3)//4 for s in sizes),
-                  "estimated tokens,", round(elapsed, 2), "ms")
+            print(
+                case,
+                len(sizes),
+                "pages,",
+                sum(sizes),
+                "bytes,",
+                sum((s + 3) // 4 for s in sizes),
+                "estimated tokens,",
+                round(elapsed, 2),
+                "ms",
+            )
 
 
 if __name__ == "__main__":

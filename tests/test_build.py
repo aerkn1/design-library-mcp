@@ -1,14 +1,15 @@
 import hashlib
 import json
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 
 def test_build_preserves_fixture_and_accounts_for_it(tmp_path):
     target = tmp_path / "snapshot"
-    subprocess.run([sys.executable, "-m", "design_library.build", "fixtures",
-                    str(target), "--synthetic", "folio-v1"], check=True)
+    subprocess.run(
+        [sys.executable, "-m", "design_library.build", "fixtures", str(target), "--synthetic", "folio-v1"], check=True
+    )
     path = Path("design-md/folio/DESIGN.md")
     source = (Path("fixtures") / path).read_bytes()
     assert (target / path).read_bytes() == source
@@ -29,7 +30,9 @@ def test_rejects_symlink_without_publishing(tmp_path):
     document.unlink()
     document.symlink_to(source / "LICENSE")
     target = tmp_path / "snapshot"
-    result = subprocess.run([sys.executable, "-m", "design_library.build", str(source),
-                             str(target), "--synthetic", "folio-v1"], capture_output=True)
+    result = subprocess.run(
+        [sys.executable, "-m", "design_library.build", str(source), str(target), "--synthetic", "folio-v1"],
+        capture_output=True,
+    )
     assert result.returncode != 0 and b"expected regular file" in result.stderr
     assert not target.exists()

@@ -1,9 +1,11 @@
 """Extract catalog metadata and original line ranges from inert source text."""
+
 import re
 
 from markdown_it import MarkdownIt
-from .selectors import heading_key
+
 from .frontmatter import Frontmatter, compile_frontmatter
+from .selectors import heading_key
 
 
 def inspect_document(raw):
@@ -15,7 +17,7 @@ def inspect_document(raw):
     if lines and lines[0].rstrip("\r\n") == "---":
         offset = next((i + 1 for i in range(1, len(lines)) if lines[i].rstrip("\r\n") == "---"), 0)
         if offset:
-            frontmatter = compile_frontmatter("".join(lines[1:offset - 1]))
+            frontmatter = compile_frontmatter("".join(lines[1 : offset - 1]))
         else:
             frontmatter.diagnostic = {"reason": "unclosed_frontmatter", "lines": [1, 1]}
             offset = len(lines)
@@ -73,9 +75,9 @@ def section_index(headings, offset, lines):
     # Retain introductory prose outside the heading hierarchy.
     prefix_end = next(iter(sections.values()))["first"] - 1 if sections else line_count
     if any(line.strip() for line in lines[prefix_start:prefix_end]):
-        key = "preamble" if "preamble" not in sections else f"preamble~{occurrences['preamble']+1}"
-        sections = {key: dict(title="", first=prefix_start+1, body=prefix_start+1, last=prefix_end), **sections}
+        key = "preamble" if "preamble" not in sections else f"preamble~{occurrences['preamble'] + 1}"
+        sections = {key: dict(title="", first=prefix_start + 1, body=prefix_start + 1, last=prefix_end), **sections}
     entries = list(sections.values())
     for i, entry in enumerate(entries):
-        entry["direct_last"] = entries[i+1]["first"] - 1 if i+1 < len(entries) else line_count
+        entry["direct_last"] = entries[i + 1]["first"] - 1 if i + 1 < len(entries) else line_count
     return sections

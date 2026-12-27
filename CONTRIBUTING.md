@@ -9,8 +9,12 @@ Use Python 3.13.13. From the repository root with uv installed, run
 ```sh
 uv venv --python 3.13.13 .venv
 uv pip install --python .venv/bin/python -r requirements-test.txt
+.venv/bin/python -m ruff check .
+.venv/bin/python -m ruff format --check .
 .venv/bin/python -m pytest -q tests
 ```
+
+CI runs the same Ruff checks on pushes and pull requests. Use `.venv/bin/python -m ruff check --fix .` to apply safe lint fixes and `.venv/bin/python -m ruff format .` to apply formatting.
 
 The suite compiles synthetic sources and exercises the serving process with the official MCP Python SDK. The colliding-ID fixture requires a case-sensitive filesystem.
 

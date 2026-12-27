@@ -1,6 +1,6 @@
 """Requests and independent source anchors for the approved release question set."""
-from pathlib import Path
 
+from pathlib import Path
 
 LINEAR = "linear.app"
 AIRBNB = "airbnb"
@@ -30,12 +30,21 @@ CASES = [
     ("search_patterns", {"query": "forms", "designs": [NOTION, AIRBNB]}, [NOTION, AIRBNB]),
     ("compare_designs", {"designs": [LINEAR, AIRBNB], "dimensions": [{"token": SPACING}]}, [LINEAR, AIRBNB]),
     ("compare_designs", {"designs": [LINEAR, "stripe"], "dimensions": [{"section": "known_gaps"}]}, [LINEAR, "stripe"]),
-    ("compose_design_context", {"references": [{"design": NOTION, "sections": ["typography"]}, LINEAR_MD, SURFACE],
-                               "max_tokens": 400}, [NOTION, LINEAR, AIRBNB]),
-    ("compose_design_context", {"references": [SURFACE, {"design": AIRBNB, "sections": ["components/search_surface"]},
-                                               LINEAR_MD, AIRBNB_MD]}, [AIRBNB, LINEAR]),
-    ("compare_designs", {"designs": [LINEAR, NOTION, AIRBNB], "dimensions": [{"section": "responsive_behavior"}]},
-     [LINEAR, NOTION, AIRBNB]),
+    (
+        "compose_design_context",
+        {"references": [{"design": NOTION, "sections": ["typography"]}, LINEAR_MD, SURFACE], "max_tokens": 400},
+        [NOTION, LINEAR, AIRBNB],
+    ),
+    (
+        "compose_design_context",
+        {"references": [SURFACE, {"design": AIRBNB, "sections": ["components/search_surface"]}, LINEAR_MD, AIRBNB_MD]},
+        [AIRBNB, LINEAR],
+    ),
+    (
+        "compare_designs",
+        {"designs": [LINEAR, NOTION, AIRBNB], "dimensions": [{"section": "responsive_behavior"}]},
+        [LINEAR, NOTION, AIRBNB],
+    ),
 ]
 
 
@@ -44,36 +53,51 @@ def check_case(n, pages, manifest, report, originals):
     gaps = [g for page in pages for g in page["gaps"]]
     ids = [i.get("design") for i in items]
     text = "".join(i.get("text", "") for i in items)
+
     def source(design):
         return originals[f"design-md/{design}/DESIGN.md"]
 
     def block(design, first, last):
-        return "".join(source(design).splitlines(keepends=True)[first-1:last])
+        return "".join(source(design).splitlines(keepends=True)[first - 1 : last])
 
     if n == 1:
         assert ids == sorted(Path(p).parent.name for p in manifest["files"])
         assert {i["design"]: i["diagnostics"] for i in items if i["status"] == "partial"} == report["partial"]
-        return f'{len(ids)} unique designs, {len(report["partial"])} partial, all manifest entries accounted for.'
+        return f"{len(ids)} unique designs, {len(report['partial'])} partial, all manifest entries accounted for."
     if n == 2:
-        hit, = items
+        (hit,) = items
         assert hit["design"] == "stripe" and hit["display_name"] == "Stripi-Inspired-design-analysis"
         assert hit["name_citation"]["lines"] == [3, 3]
         return "Directory ID stripe; display name Stripi-Inspired-design-analysis, line 3."
     if n in (3, 4, 5):
-        anchors = {3: (LINEAR, 520, 526, "hamburger below 768px"), 4: (AIRBNB, 518, 538, "| Mobile | < 744px"),
-                   5: (NOTION, 816, 821, "timings not extracted; recommend 150–200ms ease")}
+        anchors = {
+            3: (LINEAR, 520, 526, "hamburger below 768px"),
+            4: (AIRBNB, 518, 538, "| Mobile | < 744px"),
+            5: (NOTION, 816, 821, "timings not extracted; recommend 150–200ms ease"),
+        }
         design, first, last, anchor = anchors[n]
         assert text == block(design, first, last) and anchor in text
         if n == 5:
-            assert any(g["kind"] == "source_limitation" and g["citation"]["lines"][0] <= 819 <= g["citation"]["lines"][1] for g in gaps)
+            assert any(
+                g["kind"] == "source_limitation" and g["citation"]["lines"][0] <= 819 <= g["citation"]["lines"][1]
+                for g in gaps
+            )
         return f"{design} lines {first}–{last} reconstructed, including “{anchor}”."
     if n == 6:
         assert len(pages) > 1 and text == source(LINEAR)
         return f"All {len(text.encode())} bytes of Linear reconstructed, including frontmatter."
     if n in (7, 8):
-        hit, = items
-        design, path, value, line = (LINEAR, SPACING, "16px", 125) if n == 7 else (AIRBNB, ["rounded", "md"], "14px", 146)
-        assert (hit["design"], hit["path"], hit["raw"], hit["unit"], hit["citation"]["lines"]) == (design, path, value, "px", [line, line])
+        (hit,) = items
+        design, path, value, line = (
+            (LINEAR, SPACING, "16px", 125) if n == 7 else (AIRBNB, ["rounded", "md"], "14px", 146)
+        )
+        assert (hit["design"], hit["path"], hit["raw"], hit["unit"], hit["citation"]["lines"]) == (
+            design,
+            path,
+            value,
+            "px",
+            [line, line],
+        )
         return f"{design} {'.'.join(path)} = {value}, line {line}."
     if n == 9:
         assert not items and ABSENT[-1] not in source(LINEAR)
@@ -97,19 +121,27 @@ def check_case(n, pages, manifest, report, originals):
             result += " Cursor is a relevance miss: its source describes a warm-cream canvas and near-black ink."
         return result
     if n in (13, 14, 15):
-        expected = {13: [(AIRBNB, "Top Navigation", 472), (LINEAR, "Navigation", 472)],
-                    14: [(AIRBNB, "Collapsing Strategy", 535)],
-                    15: [(NOTION, "Inputs & Forms", 664), (AIRBNB, "Forms", 510)]}[n]
+        expected = {
+            13: [(AIRBNB, "Top Navigation", 472), (LINEAR, "Navigation", 472)],
+            14: [(AIRBNB, "Collapsing Strategy", 535)],
+            15: [(NOTION, "Inputs & Forms", 664), (AIRBNB, "Forms", 510)],
+        }[n]
         assert set(ids) <= {d for d, _, _ in expected}
         for design, heading, line in expected:
-            hit = next(i for i in items if i["design"] == design and i["heading_path"][-1] == heading and i["citation"]["lines"] == [line, line])
+            hit = next(
+                i
+                for i in items
+                if i["design"] == design and i["heading_path"][-1] == heading and i["citation"]["lines"] == [line, line]
+            )
             if n == 14:
                 assert "full-screen search overlay on mobile" in hit["text"]
-        return "; ".join(f"{d} {h}, line {l}" for d, h, l in expected) + "."
+        return "; ".join(f"{design} {heading}, line {line}" for design, heading, line in expected) + "."
     if n == 16:
         a, b = items[0]["cells"]
         assert [(c["design"], c["column"], c["raw"], c["citation"]["lines"]) for c in (a, b)] == [
-            (LINEAR, 0, "16px", [125, 125]), (AIRBNB, 1, "12px", [155, 155])]
+            (LINEAR, 0, "16px", [125, 125]),
+            (AIRBNB, 1, "12px", [155, 155]),
+        ]
         return "Linear 16px at line 125; Airbnb 12px at line 155."
     if n == 17:
         a, b = items[0]["cells"]
@@ -121,8 +153,12 @@ def check_case(n, pages, manifest, report, originals):
         refs = [i["reference"] for i in items]
         assert refs == sorted(refs) and sorted(set(refs)) == ([0, 1, 2] if n == 18 else [0, 2, 3])
         for design, first, last in [(AIRBNB, 464, 469)] + ([(NOTION, 527, 556)] if n == 18 else []):
-            assert "".join(i["text"] for i in items if i["design"] == design and "text" in i) == block(design, first, last)
-        assert [(i["design"], i["raw"]) for i in items if "raw" in i] == ([(LINEAR, "16px")] if n==18 else [(LINEAR, "16px"), (AIRBNB, "12px")])
+            assert "".join(i["text"] for i in items if i["design"] == design and "text" in i) == block(
+                design, first, last
+            )
+        assert [(i["design"], i["raw"]) for i in items if "raw" in i] == (
+            [(LINEAR, "16px")] if n == 18 else [(LINEAR, "16px"), (AIRBNB, "12px")]
+        )
         assert not gaps and all(p["omitted"]["reason"] == "budget" for p in pages[:-1]) and pages[-1]["omitted"] is None
         if n == 18:
             assert len(pages) > 1
@@ -130,11 +166,15 @@ def check_case(n, pages, manifest, report, originals):
         return "One Airbnb Search Surface and two separately cited spacing values, 16px and 12px."
     assert n == 20
     cells = [c for row in items for c in row["cells"]]
-    assert all(row["dimension"] == {"section":"responsive_behavior"} and row["row"] == 0 for row in items)
+    assert all(row["dimension"] == {"section": "responsive_behavior"} and row["row"] == 0 for row in items)
     assert [c["column"] for c in cells] == sorted(c["column"] for c in cells)
-    for col, (design, first, last, anchor) in enumerate([
-        (LINEAR, 502, 531, "hamburger below 768px"), (NOTION, 776, 805, "below 1024px collapses to hamburger"),
-        (AIRBNB, 518, 538, "full-screen search overlay on mobile")]):
+    for col, (design, first, last, anchor) in enumerate(
+        [
+            (LINEAR, 502, 531, "hamburger below 768px"),
+            (NOTION, 776, 805, "below 1024px collapses to hamburger"),
+            (AIRBNB, 518, 538, "full-screen search overlay on mobile"),
+        ]
+    ):
         selected = [c for c in cells if c["column"] == col]
         assert all(c["design"] == design for c in selected)
         joined = "".join(c["text"] for c in selected)

@@ -1,23 +1,29 @@
 """Run Q01–Q20 with a real SDK client, preserving the transport and decoded pages."""
+
 import argparse
-from contextlib import asynccontextmanager
 import asyncio
 import hashlib
 import json
-from pathlib import Path
 import re
 import sys
-from time import perf_counter
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+from pathlib import Path
+from time import perf_counter
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-
 from questions import CASES, check_case
 
-
 PIN = "990a5dcc995de6690a4af28ad65c2cad0b2eb475"
-TOOLS = {"get_design", "get_design_tokens", "search_designs", "search_patterns", "compare_designs", "compose_design_context"}
+TOOLS = {
+    "get_design",
+    "get_design_tokens",
+    "search_designs",
+    "search_patterns",
+    "compare_designs",
+    "compose_design_context",
+}
 TEMPLATES = {"design://{design}/" + s for s in ("tokens", "full", "overview", "sections/{section}")}
 
 
@@ -28,10 +34,14 @@ def save(path, value):
 @asynccontextmanager
 async def recorded_client(directory, name, snapshot, image):
     wire = directory / (name + ".jsonl")
-    cmd = (["docker", "run", "--rm", "-i", "--network=none", "--read-only", image]
-           if image else [sys.executable, "-B", "-m", "design_library.server", str(snapshot)])
-    params = StdioServerParameters(command=sys.executable, args=[
-        str(Path(__file__).with_name("record_stdio.py")), str(wire), *cmd])
+    cmd = (
+        ["docker", "run", "--rm", "-i", "--network=none", "--read-only", image]
+        if image
+        else [sys.executable, "-B", "-m", "design_library.server", str(snapshot)]
+    )
+    params = StdioServerParameters(
+        command=sys.executable, args=[str(Path(__file__).with_name("record_stdio.py")), str(wire), *cmd]
+    )
     start = perf_counter()
     with wire.with_suffix(".stderr.txt").open("x") as err:
         async with stdio_client(params, errlog=err) as (r, w), ClientSession(r, w) as client:
@@ -57,11 +67,11 @@ def checked_citations(node, originals, revision, design=None):
             source = originals[path].splitlines(keepends=True)
             first, last = lines
             assert 1 <= first <= last <= len(source)
-            cited = "".join(source[first-1:last])
+            cited = "".join(source[first - 1 : last])
             if key == "name_citation" or (key == "citation" and "display_name" in node and "text" not in node):
                 assert node["display_name"] in cited
             if key == "surface_citation":
-                evidence = {"marketing":"marketing", "ecommerce":"storefront"}
+                evidence = {"marketing": "marketing", "ecommerce": "storefront"}
                 assert evidence[node["surface"]] in cited.lower()
             if key == "citation":
                 if "text" in node:
@@ -71,7 +81,7 @@ def checked_citations(node, originals, revision, design=None):
                         assert node["text"] in cited
                     if "fragment" in node:
                         frag = node["fragment"]
-                        assert originals[path][frag["start"]:frag["end"]] == node["text"]
+                        assert originals[path][frag["start"] : frag["end"]] == node["text"]
                 if "raw" in node:
                     assert node["raw"] in cited
             yield (path, first, last)
@@ -80,7 +90,7 @@ def checked_citations(node, originals, revision, design=None):
 
 
 async def run_case(client, wire, n, texts, manifest, report, originals):
-    method, request, baseline_ids = CASES[n-1]
+    method, request, baseline_ids = CASES[n - 1]
     qid = f"Q{n:02}"
     question, expected = texts[qid]
     revision = manifest["snapshot"]
@@ -90,19 +100,19 @@ async def run_case(client, wire, n, texts, manifest, report, originals):
         start = perf_counter()
         if method == "read":
             result = await client.read_resource(request)
-            content, = result.contents
+            (content,) = result.contents
         else:
             result = await client.call_tool(method, request)
             assert not result.isError and result.structuredContent is None, result.content
-            content, = result.content
+            (content,) = result.content
         elapsed = (perf_counter() - start) * 1000
         with wire.open("rb") as stream:
             stream.seek(before)
             packets = list(stream)
             exchange = [json.loads(line) for line in packets]
         rpc_method = "resources/read" if method == "read" else "tools/call"
-        rpc, = [m for m in exchange if m.get("method") == rpc_method]
-        reply, = [m for m in exchange if m.get("id") == rpc["id"] and "result" in m]
+        (rpc,) = [m for m in exchange if m.get("method") == rpc_method]
+        (reply,) = [m for m in exchange if m.get("id") == rpc["id"] and "result" in m]
         response_wire_bytes = len(packets[exchange.index(reply)])
         blocks = reply["result"].get("contents", reply["result"].get("content"))
         assert len(blocks) == 1 and blocks[0]["text"] == content.text
@@ -110,16 +120,30 @@ async def run_case(client, wire, n, texts, manifest, report, originals):
         page = json.loads(content.text)
         assert page["snapshot"] == revision
         budget = 1200 if method == "read" else request.get("max_tokens", 1200)
-        assert page["estimated_tokens"] == (size + 3)//4 <= budget
+        assert page["estimated_tokens"] == (size + 3) // 4 <= budget
         citations = sorted(set(checked_citations(page, originals, revision)))
         resources = []
         for path, first, last in citations:
-            resources.append(dict(path=path, lines=[first, last],
-                source=f"https://github.com/VoltAgent/awesome-design-md/blob/{revision}/{path}#L{first}-L{last}"))
+            resources.append(
+                dict(
+                    path=path,
+                    lines=[first, last],
+                    source=f"https://github.com/VoltAgent/awesome-design-md/blob/{revision}/{path}#L{first}-L{last}",
+                )
+            )
             all_paths.add(path)
-        steps.append(dict(page_number=len(steps)+1, request=rpc, response_id=reply["id"],
-                          response_content=page, sources_cited=resources, content_bytes=size,
-                          response_wire_bytes=response_wire_bytes, round_trip_ms=round(elapsed, 3)))
+        steps.append(
+            dict(
+                page_number=len(steps) + 1,
+                request=rpc,
+                response_id=reply["id"],
+                response_content=page,
+                sources_cited=resources,
+                content_bytes=size,
+                response_wire_bytes=response_wire_bytes,
+                round_trip_ms=round(elapsed, 3),
+            )
+        )
         pages.append(page)
         if not page["truncated"]:
             assert page["next_cursor"] is None
@@ -131,23 +155,35 @@ async def run_case(client, wire, n, texts, manifest, report, originals):
     observed = check_case(n, pages, manifest, report, originals)
     baselines = {f"design-md/{d}/DESIGN.md": len(originals[f"design-md/{d}/DESIGN.md"].encode()) for d in baseline_ids}
     size = sum(s["content_bytes"] for s in steps)
-    return dict(id=qid, question=question, expected=expected, observed=observed, status="pass",
-                image_snapshot=revision, endpoint=method if method != "read" else "resources/read",
-                pages=len(steps), content_bytes=size, response_wire_bytes=sum(s["response_wire_bytes"] for s in steps), estimated_tokens=sum(p["estimated_tokens"] for p in pages),
-                round_trip_ms=round(sum(s["round_trip_ms"] for s in steps), 3),
-                baseline_sources_bytes=baselines, reduction_percent=round(100*(1-size/sum(baselines.values())),2) if baselines else None,
-                mcp_resources_read=[s["request"]["params"]["uri"] for s in steps] if method=="read" else [],
-                source_paths_cited=sorted(all_paths), steps=steps)
+    return dict(
+        id=qid,
+        question=question,
+        expected=expected,
+        observed=observed,
+        status="pass",
+        image_snapshot=revision,
+        endpoint=method if method != "read" else "resources/read",
+        pages=len(steps),
+        content_bytes=size,
+        response_wire_bytes=sum(s["response_wire_bytes"] for s in steps),
+        estimated_tokens=sum(p["estimated_tokens"] for p in pages),
+        round_trip_ms=round(sum(s["round_trip_ms"] for s in steps), 3),
+        baseline_sources_bytes=baselines,
+        reduction_percent=round(100 * (1 - size / sum(baselines.values())), 2) if baselines else None,
+        mcp_resources_read=[s["request"]["params"]["uri"] for s in steps] if method == "read" else [],
+        source_paths_cited=sorted(all_paths),
+        steps=steps,
+    )
 
 
 async def run(snapshot, image, output):
     output.mkdir(parents=True, exist_ok=False)
-    manifest = json.loads((snapshot/"manifest.json").read_bytes())
-    report = json.loads((snapshot/"build-report.json").read_bytes())
+    manifest = json.loads((snapshot / "manifest.json").read_bytes())
+    report = json.loads((snapshot / "build-report.json").read_bytes())
     assert manifest["snapshot"] == PIN
     originals = {}
     for path, digest in manifest["files"].items():
-        data = (snapshot/path).read_bytes()
+        data = (snapshot / path).read_bytes()
         assert hashlib.sha256(data).hexdigest() == digest
         originals[path] = data.decode()
     text = Path("docs/validation.md").read_text()
@@ -161,10 +197,15 @@ async def run(snapshot, image, output):
         for n in range(1, 21):
             case = await run_case(client, wire, n, texts, manifest, report, originals)
             case["image"] = image
-            save(output / (case["id"]+".json"), case)
-            summaries.append({k:v for k,v in case.items() if k not in ("steps","source_paths_cited","mcp_resources_read")})
+            save(output / (case["id"] + ".json"), case)
+            summaries.append(
+                {k: v for k, v in case.items() if k not in ("steps", "source_paths_cited", "mcp_resources_read")}
+            )
             print(case["id"], case["pages"], case["content_bytes"], case["observed"], flush=True)
-    save(output/"summary.json", dict(snapshot=PIN, image=image, started_utc=started, startup_ms=startup, questions=summaries))
+    save(
+        output / "summary.json",
+        dict(snapshot=PIN, image=image, started_utc=started, startup_ms=startup, questions=summaries),
+    )
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """Heading keys shared by compilation and exact section and component selection."""
-import re
 
+import re
 
 SEGMENT = r"\w+(?:~(?:[2-9]|[1-9][0-9]+))?"
 SECTION_KEY = re.compile(rf"{SEGMENT}(?:/{SEGMENT})*")

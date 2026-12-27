@@ -1,4 +1,5 @@
 """Align source evidence by caller-supplied dimensions and design order."""
+
 import json
 
 from .paging import PositionCursor, encode_page, selector_preview
@@ -43,8 +44,9 @@ def compare_page(snapshot, db, load_document, designs, dimensions, budget, curso
             new_gaps = [*gaps, *(dict(row=row, column=column, **g) for g in limitations)]
             next_index = index if next_position else index + 1
             token = cursors.encode(next_index, next_position) if next_index < total else None
-            payload = dict(snapshot=snapshot.revision, items=new_rows, gaps=new_gaps,
-                           truncated=bool(token), next_cursor=token)
+            payload = dict(
+                snapshot=snapshot.revision, items=new_rows, gaps=new_gaps, truncated=bool(token), next_cursor=token
+            )
             encoded = encode_page(payload)
             if payload["estimated_tokens"] <= budget:
                 return encoded, new_rows, new_gaps
@@ -52,7 +54,7 @@ def compare_page(snapshot, db, load_document, designs, dimensions, budget, curso
         section = dimension.get("section")
         if section is not None:
             document = load_document(design)
-            unit, = document.plan([section], full=False)
+            (unit,) = document.plan([section], full=False)
             document.validate_position(unit, position)
             if unit.kind == "text":
                 result = document.fit_excerpt(unit, position, budget, render, fresh=accepted is None)

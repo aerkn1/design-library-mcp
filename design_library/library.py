@@ -1,12 +1,12 @@
 """Read one immutable index and format bounded, source-backed evidence."""
-from contextlib import closing
-from functools import lru_cache
+
 import hashlib
 import json
-from pathlib import Path
 import re
 import sqlite3
-
+from contextlib import closing
+from functools import lru_cache
+from pathlib import Path
 
 from .brief import brief_page
 from .comparison import compare_page
@@ -54,7 +54,10 @@ class Snapshot:
             self.originals[name] = raw.decode("utf-8")
         if self.schema >= 2:
             license_file = directory / "LICENSE"
-            if license_file.is_symlink() or hashlib.sha256(license_file.read_bytes()).hexdigest() != manifest["license_sha256"]:
+            if (
+                license_file.is_symlink()
+                or hashlib.sha256(license_file.read_bytes()).hexdigest() != manifest["license_sha256"]
+            ):
                 raise ValueError("damaged license")
 
         # Caches are private to this immutable snapshot. Cursors also work on a cache miss.
@@ -105,11 +108,16 @@ class Snapshot:
                 raise ValueError("unknown_design: use an exact catalog ID")
             path, first, last = row
             if self.schema >= 3:
-                locators, ranges = db.execute("SELECT sections, tables_json FROM documents WHERE id = ?",
-                                              (design,)).fetchone()
+                locators, ranges = db.execute(
+                    "SELECT sections, tables_json FROM documents WHERE id = ?", (design,)
+                ).fetchone()
                 index, tables = json.loads(locators), json.loads(ranges)
             else:
-                index = {"overview": dict(title="Overview", first=first, last=last, body=first, direct_last=last)} if first else {}
+                index = (
+                    {"overview": dict(title="Overview", first=first, last=last, body=first, direct_last=last)}
+                    if first
+                    else {}
+                )
                 tables = []
         return DesignRead(self, design, path, self.originals[path], index, tables, (first, last))
 
@@ -172,10 +180,16 @@ class Snapshot:
                 key, path, first, display, lines, diagnostics, surface, start, end_line, locators = row
                 issues = json.loads(diagnostics)
                 locator = json.loads(lines)
-                item = dict(design=key, display_name=display, surface=surface,
-                            sections=["overview"] if first is not None else [],
-                            status="partial" if issues else "complete", diagnostics=issues,
-                            path=path, citation=self.citation(path, locator) if locator else None)
+                item = dict(
+                    design=key,
+                    display_name=display,
+                    surface=surface,
+                    sections=["overview"] if first is not None else [],
+                    status="partial" if issues else "complete",
+                    diagnostics=issues,
+                    path=path,
+                    citation=self.citation(path, locator) if locator else None,
+                )
                 if start is not None:
                     item["surface_citation"] = self.citation(path, [start, end_line])
                 if locators is not None:
@@ -187,8 +201,14 @@ class Snapshot:
                 items.append(item)
                 end = offset + len(items)
                 token = self.cursor(end) if end < self.count else None
-                payload = dict(snapshot=self.revision, items=items, gaps=[], truncated=bool(token),
-                               next_cursor=token, next_uri=f"design://catalog?cursor={token}" if token else None)
+                payload = dict(
+                    snapshot=self.revision,
+                    items=items,
+                    gaps=[],
+                    truncated=bool(token),
+                    next_cursor=token,
+                    next_uri=f"design://catalog?cursor={token}" if token else None,
+                )
                 candidate = encode_page(payload)
                 if payload["estimated_tokens"] > 1200:
                     break

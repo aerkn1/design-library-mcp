@@ -1,13 +1,17 @@
 """Rank literal search terms against the packaged FTS5 passage index."""
+
 import json
 import re
 
 from .paging import OffsetCursor, selector_preview, whole_entries
 
-
 SURFACES = {"marketing", "application", "documentation", "ecommerce", "dashboard", "unknown"}
-TERM_ALIASES = {"nav": ("nav", "navigation"), "navigation": ("navigation", "nav"),
-                "form": ("form", "forms"), "forms": ("forms", "form")}
+TERM_ALIASES = {
+    "nav": ("nav", "navigation"),
+    "navigation": ("navigation", "nav"),
+    "form": ("form", "forms"),
+    "forms": ("forms", "form"),
+}
 
 
 def match_expression(query):
@@ -39,10 +43,13 @@ def ranked_rows(db, expression, surface, *, passages=False, designs=None):
 
 
 def ranked_matches(db, query, surface, limit):
-    exact = db.execute("""
+    exact = db.execute(
+        """
         SELECT d.id, d.name_lines, d.first_line FROM designs d JOIN surfaces s ON s.id=d.id
         WHERE d.id=? AND (? IS NULL OR s.value=?)
-    """, (query, surface, surface)).fetchone()
+    """,
+        (query, surface, surface),
+    ).fetchone()
     seen = set()
     if exact:
         design, name_lines, first = exact
@@ -58,11 +65,14 @@ def ranked_matches(db, query, surface, limit):
             continue
         seen.add(design)
         # Generate excerpts only for winning designs, after ranking and deduplication.
-        excerpt, = db.execute("""
+        (excerpt,) = db.execute(
+            """
             SELECT snippet(search, CASE field WHEN 'body' THEN 8 WHEN 'description' THEN 7 ELSE 5 END,
                            '', '', '…', 28)
             FROM search WHERE rowid=? AND search MATCH ?
-        """, (rowid, expression)).fetchone()
+        """,
+            (rowid, expression),
+        ).fetchone()
         yield design, section, field, [first, last], excerpt
         if len(seen) == limit:
             return
@@ -70,28 +80,38 @@ def ranked_matches(db, query, surface, limit):
 
 def search_hit(snapshot, db, match):
     design, section, field, lines, excerpt = match
-    path, display, name_lines, surface, first, last, selectors = db.execute("""
+    path, display, name_lines, surface, first, last, selectors = db.execute(
+        """
         SELECT d.path,d.display_name,d.name_lines,s.value,s.first_line,s.last_line,doc.sections
         FROM designs d JOIN surfaces s ON s.id=d.id JOIN documents doc ON doc.id=d.id WHERE d.id=?
-    """, (design,)).fetchone()
+    """,
+        (design,),
+    ).fetchone()
     if field == "design_id":
         # The directory supplies the identity. Add a cited source line for inspection.
         source_lines = re.split(r"\r\n|\r|\n", snapshot.originals[path])
         if not lines and snapshot.originals[path]:
             lines = [1, 1]
-        excerpt = source_lines[lines[0]-1] if lines else ""
+        excerpt = source_lines[lines[0] - 1] if lines else ""
     if len(excerpt) > 256:
         excerpt = excerpt[:255] + "…"
     keys = list(json.loads(selectors))
     preview = selector_preview(dict.fromkeys(([section] if section else []) + keys), 200, limit=4)
     locator = json.loads(name_lines)
-    hit = dict(design=design, display_name=display, surface=surface, matched_field=field,
-               section=section, text=excerpt, citation=snapshot.citation(path, lines),
-               sections=preview)
+    hit = dict(
+        design=design,
+        display_name=display,
+        surface=surface,
+        matched_field=field,
+        section=section,
+        text=excerpt,
+        citation=snapshot.citation(path, lines),
+        sections=preview,
+    )
     if locator:
         hit["name_citation"] = snapshot.citation(path, locator)
     if first is not None:
-        hit["surface_citation"] = snapshot.citation(path, [first,last])
+        hit["surface_citation"] = snapshot.citation(path, [first, last])
     if len(keys) > len(preview):
         hit["sections_uri"] = f"design://{design}/overview"
     return hit

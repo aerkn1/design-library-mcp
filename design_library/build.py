@@ -1,14 +1,15 @@
 """Compile a fixture directory or a pinned local Git tree into a new snapshot."""
+
 import argparse
-from collections import Counter
-from contextlib import closing, nullcontext
 import hashlib
 import json
-from pathlib import Path
 import platform
 import re
 import sqlite3
 import sys
+from collections import Counter
+from contextlib import closing, nullcontext
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .metadata import inspect_document
@@ -67,37 +68,63 @@ def compile_snapshot(source, destination):
                 display, locator = name or (key, None)
                 (stage / path).parent.mkdir(parents=True)
                 (stage / path).write_bytes(raw)
-                db.execute("INSERT INTO designs VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                           (key, path, first, last, body, display, json.dumps(locator), json.dumps(diagnostics)))
-                db.execute("INSERT INTO documents VALUES (?, ?, ?)",
-                           (key, json.dumps(sections, ensure_ascii=False), json.dumps(tables)))
-                db.executemany("INSERT INTO token_groups VALUES (?, ?, ?)",
-                               ((key, group, line) for group, line in frontmatter.groups))
-                db.executemany("INSERT INTO tokens VALUES (?, ?, ?, ?)",
-                               ((key, token["path"][0], json.dumps(token["path"]), json.dumps(token))
-                                for token in frontmatter.tokens))
+                db.execute(
+                    "INSERT INTO designs VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (key, path, first, last, body, display, json.dumps(locator), json.dumps(diagnostics)),
+                )
+                db.execute(
+                    "INSERT INTO documents VALUES (?, ?, ?)",
+                    (key, json.dumps(sections, ensure_ascii=False), json.dumps(tables)),
+                )
+                db.executemany(
+                    "INSERT INTO token_groups VALUES (?, ?, ?)",
+                    ((key, group, line) for group, line in frontmatter.groups),
+                )
+                db.executemany(
+                    "INSERT INTO tokens VALUES (?, ?, ?, ?)",
+                    (
+                        (key, token["path"][0], json.dumps(token["path"]), json.dumps(token))
+                        for token in frontmatter.tokens
+                    ),
+                )
                 if frontmatter.diagnostic:
-                    db.execute("INSERT INTO token_diagnostics VALUES (?, ?)",
-                               (key, json.dumps(frontmatter.diagnostic)))
-                db.execute("INSERT INTO surfaces VALUES (?, ?, ?, ?)",
-                           (key, *surface_evidence(source.revision, key, frontmatter)))
-                db.executemany("INSERT INTO search VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                               search_rows(key, raw, name, frontmatter, sections))
+                    db.execute("INSERT INTO token_diagnostics VALUES (?, ?)", (key, json.dumps(frontmatter.diagnostic)))
+                db.execute(
+                    "INSERT INTO surfaces VALUES (?, ?, ?, ?)",
+                    (key, *surface_evidence(source.revision, key, frontmatter)),
+                )
+                db.executemany(
+                    "INSERT INTO search VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    search_rows(key, raw, name, frontmatter, sections),
+                )
                 files[path] = hashlib.sha256(raw).hexdigest()
                 if diagnostics:
                     partial[key] = diagnostics
                 else:
                     complete.append(key)
             counts = dict(discovered=len(ids), complete=len(complete), partial=len(partial), rejected=len(rejected))
-            report = dict(snapshot=source.revision, counts=counts, complete=complete, partial=partial,
-                          rejected=rejected, fts5=True, python=platform.python_version(), sqlite=sqlite3.sqlite_version)
+            report = dict(
+                snapshot=source.revision,
+                counts=counts,
+                complete=complete,
+                partial=partial,
+                rejected=rejected,
+                fts5=True,
+                python=platform.python_version(),
+                sqlite=sqlite3.sqlite_version,
+            )
             if rejected or not files:
                 raise ValueError(json.dumps(report))
             if len(files) != len(ids) or db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
                 raise ValueError("inconsistent candidate index")
-        manifest = {"snapshot": source.revision, "schema": 5, "repository": source.repository,
-                    "files": files, "license_sha256": hashlib.sha256(source.license).hexdigest(),
-                    "database_sha256": hashlib.sha256(database.read_bytes()).hexdigest()}
+        manifest = {
+            "snapshot": source.revision,
+            "schema": 5,
+            "repository": source.repository,
+            "files": files,
+            "license_sha256": hashlib.sha256(source.license).hexdigest(),
+            "database_sha256": hashlib.sha256(database.read_bytes()).hexdigest(),
+        }
         (stage / "LICENSE").write_bytes(source.license)
         for name, record in [("manifest", manifest), ("build-report", report)]:
             (stage / (name + ".json")).write_text(json.dumps(record, indent=2) + "\n")
@@ -113,8 +140,11 @@ if __name__ == "__main__":
     group.add_argument("--revision", metavar="COMMIT")
     args = parser.parse_args()
     try:
-        reader = (nullcontext(Fixture(args.source, args.synthetic)) if args.synthetic
-                  else PinnedTree(args.source, args.revision))
+        reader = (
+            nullcontext(Fixture(args.source, args.synthetic))
+            if args.synthetic
+            else PinnedTree(args.source, args.revision)
+        )
         with reader as source:
             compile_snapshot(source, args.destination)
     except (OSError, ValueError) as exc:

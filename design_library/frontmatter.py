@@ -1,14 +1,17 @@
 """Compile source-located design values without constructing YAML objects."""
+
+import re
 from bisect import bisect_right
 from dataclasses import dataclass, field
 from graphlib import CycleError, TopologicalSorter
-import re
 
 import yaml
 
-
 METADATA_KEYS = {"name", "version", "description", "source", "surface", "license", "analyzedBy"}
-DIMENSION = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?(%|px|rem|em|ch|ex|lh|rlh|vw|vh|vmin|vmax|dvw|dvh|svw|svh|lvw|lvh|cm|mm|in|pt|pc|ms|s|deg|rad|grad|turn|fr)", re.I)
+DIMENSION = re.compile(
+    r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?(%|px|rem|em|ch|ex|lh|rlh|vw|vh|vmin|vmax|dvw|dvh|svw|svh|lvw|lvh|cm|mm|in|pt|pc|ms|s|deg|rad|grad|turn|fr)",
+    re.I,
+)
 REFERENCE = re.compile(r"\{([^\s{}.]+(?:\.[^\s{}.]+)*)\}")
 
 
@@ -41,6 +44,7 @@ def mapping_entries(node):
 
 class FrontmatterLoader(yaml.SafeLoader):
     """Check each node before descending. Composition never constructs Python values."""
+
     depth = 0
 
     def compose_node(self, parent, index):
@@ -81,7 +85,7 @@ def compile_frontmatter(block):
             for i, child in enumerate(node.value):
                 walk(child, (*path, str(i)), child.start_mark.index, included)
         elif included:
-            raw = block[node.start_mark.index:node.end_mark.index]
+            raw = block[node.start_mark.index : node.end_mark.index]
             token = {"path": path, "raw": raw, "lines": span(start, node)}
             dimension = DIMENSION.fullmatch(node.value)
             if dimension:
@@ -103,7 +107,7 @@ def compile_frontmatter(block):
                     raise InvalidYaml("invalid_display_name", start)
                 result.name = value.value, span(start, value)
             if key.value == "description" and isinstance(value, yaml.ScalarNode):
-                result.description = block[value.start_mark.index:value.end_mark.index], span(start, value)
+                result.description = block[value.start_mark.index : value.end_mark.index], span(start, value)
             if key.value == "surface" and isinstance(value, yaml.ScalarNode):
                 result.surface = value.value, span(start, value)
             if included:

@@ -1,6 +1,6 @@
 """Build source-located discovery records for one reference."""
-import re
 
+import re
 
 # Reviewed against the descriptions in this exact commit. New revisions require review.
 REVIEWED_REVISION = "990a5dcc995de6690a4af28ad65c2cad0b2eb475"
@@ -36,22 +36,22 @@ def search_rows(key, raw, name, metadata, sections):
     lines = re.split(r"\r\n|\r|\n", raw.decode("utf-8"))
     if name:
         _, (first, last) = name
-        yield key, None, first, last, "name", "\n".join(lines[first-1:last]), "", "", ""
+        yield key, None, first, last, "name", "\n".join(lines[first - 1 : last]), "", "", ""
     if metadata.description:
         description, (first, last) = metadata.description
         yield key, None, first, last, "description", "", "", description, ""
     for section, span in sections.items():
         first, start, end = span["first"], span["body"], span["direct_last"]
         if span["title"]:
-            title = "\n".join(lines[first-1:start-1])
+            title = "\n".join(lines[first - 1 : start - 1])
             alias = section.rsplit("/", 1)[-1].split("~")[0].replace("_", " ")
-            yield key, section, first, start-1, "heading", title, alias, "", ""
+            yield key, section, first, start - 1, "heading", title, alias, "", ""
         # Index direct body paragraphs once, including contiguous table rows.
         paragraph = start
-        for line in range(start, end+2):
-            if line <= end and lines[line-1].strip():
+        for line in range(start, end + 2):
+            if line <= end and lines[line - 1].strip():
                 continue
             if paragraph < line:
-                body = "\n".join(lines[paragraph-1:line-1])
-                yield key, section, paragraph, line-1, "body", "", "", "", body
-            paragraph = line+1
+                body = "\n".join(lines[paragraph - 1 : line - 1])
+                yield key, section, paragraph, line - 1, "body", "", "", "", body
+            paragraph = line + 1

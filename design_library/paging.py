@@ -1,4 +1,5 @@
 """Shared wire encoding and continuation for ordered, indivisible evidence records."""
+
 import hashlib
 import json
 import re
@@ -30,6 +31,7 @@ def encode_page(payload):
 
 class PositionCursor:
     """Resume a unit in an ordered selection, optionally inside its source text."""
+
     def __init__(self, scope):
         self.scope = scope
 

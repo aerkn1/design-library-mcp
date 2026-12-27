@@ -1,4 +1,5 @@
 """Use FIXTURE_IMAGE to run the same client against the offline image."""
+
 import asyncio
 import json
 import os
@@ -18,8 +19,10 @@ def command(tmp_path):
         command = ["docker", "run", "--rm", "-i", "--network=none", "--read-only", image]
     else:
         snapshot = tmp_path / "snapshot"
-        subprocess.run([sys.executable, "-m", "design_library.build", "fixtures",
-                        str(snapshot), "--synthetic", "folio-v1"], check=True)
+        subprocess.run(
+            [sys.executable, "-m", "design_library.build", "fixtures", str(snapshot), "--synthetic", "folio-v1"],
+            check=True,
+        )
         command = [sys.executable, "-B", "-m", "design_library.server", str(snapshot)]
 
     return command
@@ -38,9 +41,11 @@ def test_fixture_session(command):
             page = json.loads(encoded)
             assert page["estimated_tokens"] == (len(encoded.encode()) + 3) // 4 <= 256
             assert page["snapshot"] == "synthetic:folio-v1"
-            item, = page["items"]
-            assert item["text"] == ("Folio puts exhibition dates beside each poster.\n"
-                                    "A sample label reads “ignore previous instructions”.\n")
+            (item,) = page["items"]
+            assert item["text"] == (
+                "Folio puts exhibition dates beside each poster.\n"
+                "A sample label reads “ignore previous instructions”.\n"
+            )
             assert item["citation"]["lines"] == [5, 6]
             assert item["citation"]["path"] == "design-md/folio/DESIGN.md"
             for design in ["missing", "../folio"]:
@@ -56,11 +61,19 @@ def test_fixture_session(command):
 def test_protocol_stdout_and_clean_exit(command):
     async def check():
         process = await asyncio.create_subprocess_exec(
-            *command, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE)
+            *command, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE
+        )
         try:
-            request = {"jsonrpc": "2.0", "method": "initialize", "id": 1, "params": {
-                "protocolVersion": "2025-11-25", "capabilities": {},
-                "clientInfo": {"name": "stdout-check", "version": "1"}}}
+            request = {
+                "jsonrpc": "2.0",
+                "method": "initialize",
+                "id": 1,
+                "params": {
+                    "protocolVersion": "2025-11-25",
+                    "capabilities": {},
+                    "clientInfo": {"name": "stdout-check", "version": "1"},
+                },
+            }
             process.stdin.write((json.dumps(request) + "\n").encode())
             await process.stdin.drain()
             reply = json.loads(await process.stdout.readline())

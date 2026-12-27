@@ -1,9 +1,9 @@
 """Record the parent → candidate → parent launch sequence and review partial documents."""
+
 import argparse
 import asyncio
 import json
 import sqlite3
-
 from pathlib import Path
 
 from evaluate import PIN, checked_citations, recorded_client, save
@@ -13,8 +13,11 @@ async def switch_images(args):
     transitions = []
     parent_cursor = None
     previous_continuation = None
-    for name, folder, image in [("before", args.parent, args.parent_image), ("candidate", args.snapshot, args.image),
-                                ("rollback", args.parent, args.parent_image)]:
+    for name, folder, image in [
+        ("before", args.parent, args.parent_image),
+        ("candidate", args.snapshot, args.image),
+        ("rollback", args.parent, args.parent_image),
+    ]:
         revision = json.loads((folder / "manifest.json").read_bytes())["snapshot"]
         async with recorded_client(args.output, name, folder, image) as (client, _, startup):
             first = await client.read_resource("design://catalog")
@@ -39,8 +42,16 @@ async def switch_images(args):
                 else:
                     assert previous_continuation == resumed.content[0].text
                     outcome = "original continuation reproduced byte for byte"
-            transitions.append(dict(phase=name, image=image, snapshot=revision, startup_ms=startup,
-                                    parent_cursor_outcome=outcome, trace=name+".jsonl"))
+            transitions.append(
+                dict(
+                    phase=name,
+                    image=image,
+                    snapshot=revision,
+                    startup_ms=startup,
+                    parent_cursor_outcome=outcome,
+                    trace=name + ".jsonl",
+                )
+            )
     return transitions
 
 
@@ -52,7 +63,7 @@ async def review_partials(args, report, originals):
             lines = originals[path].splitlines()
             source_mark = next((i, s) for i, s in enumerate(lines, 1) if s.startswith("## "))
             if reasons == ["malformed_yaml"]:
-                problem = await client.call_tool("get_design_tokens", dict(design=design, paths=[["spacing","md"]]))
+                problem = await client.call_tool("get_design_tokens", dict(design=design, paths=[["spacing", "md"]]))
                 gap = json.loads(problem.content[0].text)["gaps"][0]
                 assert gap["kind"] == "partial_frontmatter" and gap["reason"] == "malformed_yaml"
                 assert gap["citation"]["lines"] == [4, 4]
@@ -69,30 +80,46 @@ async def review_partials(args, report, originals):
             page = json.loads(sample.content[0].text)
             assert page["snapshot"] == PIN and page["items"]
             list(checked_citations(page, originals, PIN))
-            reviewed.append(dict(design=design, path=path, reason=reasons[0], diagnostic=gap,
-                                 first_heading=dict(line=source_mark[0], text=source_mark[1]),
-                                 retained_section=selector, sample_citation=page["items"][0]["citation"],
-                                 disposition="retain original with explicit diagnostic"))
+            reviewed.append(
+                dict(
+                    design=design,
+                    path=path,
+                    reason=reasons[0],
+                    diagnostic=gap,
+                    first_heading=dict(line=source_mark[0], text=source_mark[1]),
+                    retained_section=selector,
+                    sample_citation=page["items"][0]["citation"],
+                    disposition="retain original with explicit diagnostic",
+                )
+            )
     return reviewed
 
 
 async def run(args):
     args.output.mkdir(parents=True, exist_ok=False)
-    old, new = [json.loads((p/"manifest.json").read_bytes()) for p in (args.parent, args.snapshot)]
+    old, new = [json.loads((p / "manifest.json").read_bytes()) for p in (args.parent, args.snapshot)]
     assert old["snapshot"] != new["snapshot"] == PIN
     a, b = old["files"], new["files"]
-    originals = {k:(args.snapshot/k).read_bytes().decode() for k in b}
+    originals = {k: (args.snapshot / k).read_bytes().decode() for k in b}
     changed = sorted(k for k in a.keys() & b.keys() if a[k] != b[k])
+
     def surfaces(folder):
-        with sqlite3.connect((folder/"library.sqlite").resolve().as_uri()+"?mode=ro&immutable=1", uri=True) as db:
+        with sqlite3.connect((folder / "library.sqlite").resolve().as_uri() + "?mode=ro&immutable=1", uri=True) as db:
             return dict(db.execute("SELECT id,value FROM surfaces"))
+
     left, right = surfaces(args.parent), surfaces(args.snapshot)
-    record = dict(transitions=await switch_images(args), added=sorted(b.keys()-a.keys()),
-                  removed=sorted(a.keys()-b.keys()), changed_originals=changed,
-                  same_license=old["license_sha256"] == new["license_sha256"],
-                  changed_surfaces={k:[left[k],right[k]] for k in sorted(left.keys() & right) if left[k] != right[k]},
-                  reviewed_partials=await review_partials(args, json.loads((args.snapshot/"build-report.json").read_bytes()), originals))
-    save(args.output/"review.json", record)
+    record = dict(
+        transitions=await switch_images(args),
+        added=sorted(b.keys() - a.keys()),
+        removed=sorted(a.keys() - b.keys()),
+        changed_originals=changed,
+        same_license=old["license_sha256"] == new["license_sha256"],
+        changed_surfaces={k: [left[k], right[k]] for k in sorted(left.keys() & right) if left[k] != right[k]},
+        reviewed_partials=await review_partials(
+            args, json.loads((args.snapshot / "build-report.json").read_bytes()), originals
+        ),
+    )
+    save(args.output / "review.json", record)
 
 
 if __name__ == "__main__":

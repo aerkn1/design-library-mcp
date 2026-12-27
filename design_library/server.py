@@ -1,13 +1,14 @@
 """Serve a single precompiled snapshot over stdio."""
+
 import argparse
-from pathlib import Path
 import re
 import sqlite3
+from pathlib import Path
 from urllib.parse import parse_qsl, unquote, urlsplit
 
 from mcp.server.fastmcp import FastMCP
-from pydantic import BaseModel, StrictInt
 from mcp.server.lowlevel.helper_types import ReadResourceContents
+from pydantic import BaseModel, StrictInt
 
 from .library import Snapshot
 
@@ -72,38 +73,64 @@ def main():
     server = DesignServer("design-library", log_level="WARNING")
 
     @server.tool(structured_output=False)
-    def get_design(design: str, max_tokens: int = 1200, sections: list[str] | None = None,
-                   full: bool = False, cursor: str | None = None) -> str:
+    def get_design(
+        design: str,
+        max_tokens: int = 1200,
+        sections: list[str] | None = None,
+        full: bool = False,
+        cursor: str | None = None,
+    ) -> str:
         """Read an overview, ordered section paths, or the explicit full source within budget."""
         return library.read_design(design, sections, full, max_tokens, cursor)
 
     @server.tool(structured_output=False)
-    def get_design_tokens(design: str, groups: list[str] | None = None, paths: list[list[str]] | None = None,
-                          max_tokens: int = 1200, cursor: str | None = None) -> str:
+    def get_design_tokens(
+        design: str,
+        groups: list[str] | None = None,
+        paths: list[list[str]] | None = None,
+        max_tokens: int = 1200,
+        cursor: str | None = None,
+    ) -> str:
         """Browse token paths, or read complete YAML scalars by source group or exact path."""
         return library.read_tokens(design, groups, paths, max_tokens, cursor)
 
     @server.tool(structured_output=False)
-    def search_designs(query: str, surface: str | None = None, limit: StrictInt = 5,
-                       max_tokens: StrictInt = 1200, cursor: str | None = None) -> str:
+    def search_designs(
+        query: str,
+        surface: str | None = None,
+        limit: StrictInt = 5,
+        max_tokens: StrictInt = 1200,
+        cursor: str | None = None,
+    ) -> str:
         """Find designs by literal terms or exact ID, optionally scoped to a documented surface."""
         return library.search_designs(query, surface, limit, max_tokens, cursor)
 
     @server.tool(structured_output=False)
-    def search_patterns(query: str, designs: list[str] | None = None, surface: str | None = None,
-                        limit: StrictInt = 5, max_tokens: StrictInt = 1200, cursor: str | None = None) -> str:
+    def search_patterns(
+        query: str,
+        designs: list[str] | None = None,
+        surface: str | None = None,
+        limit: StrictInt = 5,
+        max_tokens: StrictInt = 1200,
+        cursor: str | None = None,
+    ) -> str:
         """Find cited component and behavior passages, optionally within exact designs and a surface."""
         return library.search_patterns(query, designs, surface, limit, max_tokens, cursor)
 
     @server.tool(structured_output=False)
-    def compare_designs(designs: list[str], dimensions: list[SectionDimension | TokenDimension],
-                        max_tokens: StrictInt = 1200, cursor: str | None = None) -> str:
+    def compare_designs(
+        designs: list[str],
+        dimensions: list[SectionDimension | TokenDimension],
+        max_tokens: StrictInt = 1200,
+        cursor: str | None = None,
+    ) -> str:
         """Compare exact section and token dimensions as ordered, independently cited cells."""
         return library.compare_designs(designs, [d.model_dump() for d in dimensions], max_tokens, cursor)
 
     @server.tool(structured_output=False)
-    def compose_design_context(references: list[BriefReference], max_tokens: StrictInt = 1200,
-                               cursor: str | None = None) -> str:
+    def compose_design_context(
+        references: list[BriefReference], max_tokens: StrictInt = 1200, cursor: str | None = None
+    ) -> str:
         """Collect selected sections, component passages and exact tokens in reference order."""
         return library.compose_design_context([r.model_dump(exclude_none=True) for r in references], max_tokens, cursor)
 

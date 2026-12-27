@@ -1,4 +1,5 @@
 """Find distinct source passages in the packaged heading and direct-body index."""
+
 import json
 
 from .discovery import match_expression, ranked_rows, validate_search
@@ -12,9 +13,12 @@ def body_excerpt(db, document, rowid, expression, first, last):
     marker = "\x01\x02"
     while marker in indexed:
         marker = "\x01" + marker
-    marked, = db.execute("""
+    (marked,) = db.execute(
+        """
         SELECT snippet(search, 8, ?, ?, '', 32) FROM search WHERE rowid=? AND search MATCH ?
-    """, (marker, marker, rowid, expression)).fetchone()
+    """,
+        (marker, marker, rowid, expression),
+    ).fetchone()
     pieces = marked.split(marker)
     quote = "".join(pieces)
     pos = indexed.index(quote)

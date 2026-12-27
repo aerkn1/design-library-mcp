@@ -1,9 +1,10 @@
 """Forward newline-delimited stdio byte for byte and record both sides in delivery order."""
+
 import json
-from pathlib import Path
 import subprocess
 import sys
 import threading
+from pathlib import Path
 
 
 def main():
@@ -11,6 +12,7 @@ def main():
     command = sys.argv[2:]
     lock = threading.Lock()
     with wire.open("xb") as log, subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as child:
+
         def forward(source, target):
             for line in source:
                 with lock:

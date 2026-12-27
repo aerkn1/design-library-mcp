@@ -1,4 +1,5 @@
 """Read complete source-located scalars from an immutable token index."""
+
 import json
 from urllib.parse import urlencode
 
@@ -9,8 +10,12 @@ def token_problem(snapshot, db, design, source_path):
     row = db.execute("SELECT data FROM token_diagnostics WHERE design=?", (design,)).fetchone()
     if row:
         detail = json.loads(row[0])
-        return dict(kind="partial_frontmatter", design=design, reason=detail["reason"],
-                    citation=snapshot.citation(source_path, detail["lines"]))
+        return dict(
+            kind="partial_frontmatter",
+            design=design,
+            reason=detail["reason"],
+            citation=snapshot.citation(source_path, detail["lines"]),
+        )
 
 
 def token_value(snapshot, design, source_path, data):
@@ -63,11 +68,15 @@ def token_page(snapshot, db, design, source_path, groups, paths, budget, cursor)
                 # The compiler writes each group together. Older/noncontiguous groups
                 # still have deterministic rowid order and can resume via SQL OFFSET.
                 if last - first + 1 == count:
-                    rows = db.execute("SELECT data FROM tokens WHERE design=? AND group_name=? "
-                                      "AND rowid>=? ORDER BY rowid", (design, group, first+skip))
+                    rows = db.execute(
+                        "SELECT data FROM tokens WHERE design=? AND group_name=? AND rowid>=? ORDER BY rowid",
+                        (design, group, first + skip),
+                    )
                 else:
-                    rows = db.execute("SELECT data FROM tokens WHERE design=? AND group_name=? "
-                                      "ORDER BY rowid LIMIT -1 OFFSET ?", (design, group, skip))
+                    rows = db.execute(
+                        "SELECT data FROM tokens WHERE design=? AND group_name=? ORDER BY rowid LIMIT -1 OFFSET ?",
+                        (design, group, skip),
+                    )
                 skip = 0
                 for (data,) in rows:
                     yield "items", entry(data)
@@ -76,8 +85,16 @@ def token_page(snapshot, db, design, source_path, groups, paths, budget, cursor)
                 if inventory:
                     yield "items", dict(group=group, paths=[], citation=citation)
                 else:
-                    yield "gaps", dict(kind="missing_evidence", design=design, group=group,
-                                       detail="group has no scalar values", citation=citation)
+                    yield (
+                        "gaps",
+                        dict(
+                            kind="missing_evidence",
+                            design=design,
+                            group=group,
+                            detail="group has no scalar values",
+                            citation=citation,
+                        ),
+                    )
 
     scope = json.dumps(["tokens", snapshot.cursor_scope, design, groups, paths, budget])
 
@@ -87,14 +104,24 @@ def token_page(snapshot, db, design, source_path, groups, paths, budget, cursor)
     def continuation(follow):
         return f"design://{design}/tokens?" + urlencode({"cursor": follow, "max_tokens": budget})
 
-    return whole_entries(snapshot.revision, entries(offset), budget, cursors, offset,
-                         next_uri=continuation if inventory else None, include_uri=True)
+    return whole_entries(
+        snapshot.revision,
+        entries(offset),
+        budget,
+        cursors,
+        offset,
+        next_uri=continuation if inventory else None,
+        include_uri=True,
+    )
 
 
 def group_layout(db, design):
-    rows = db.execute("""
+    rows = db.execute(
+        """
         SELECT g.name, g.line, count(t.rowid), min(t.rowid), max(t.rowid)
         FROM token_groups g LEFT JOIN tokens t ON t.design=g.design AND t.group_name=g.name
         WHERE g.design=? GROUP BY g.rowid ORDER BY g.rowid
-    """, (design,))
+    """,
+        (design,),
+    )
     return {name: (line, count, first, last) for name, line, count, first, last in rows}

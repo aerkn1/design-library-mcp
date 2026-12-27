@@ -1,8 +1,9 @@
 """Plan ordered evidence once per request and replay it against an immutable snapshot."""
-from collections import defaultdict
-from dataclasses import dataclass
+
 import hashlib
 import json
+from collections import defaultdict
+from dataclasses import dataclass
 
 from .paging import PositionCursor, encode_page, selector_preview
 from .passages import Unit, largest_fit
@@ -55,10 +56,16 @@ def plan_brief(snapshot, db, load_document, references):
                 if key in repeated_paths:
                     if repeated_paths[key] is None:
                         # An unresolved request has no source evidence to deduplicate.
-                        repeated_paths[key] = db.execute("""
+                        repeated_paths[key] = (
+                            db.execute(
+                                """
                             SELECT 1 FROM tokens WHERE design=? AND path=? AND NOT EXISTS
                             (SELECT 1 FROM token_diagnostics WHERE design=?)
-                        """, (design, json.dumps(value), design)).fetchone() is not None
+                        """,
+                                (design, json.dumps(value), design),
+                            ).fetchone()
+                            is not None
+                        )
                     if repeated_paths[key]:
                         continue
                 else:
@@ -82,7 +89,7 @@ def plan_brief(snapshot, db, load_document, references):
                 gap["sections_uri"] = f"design://{design}/overview"
                 parts.append(Part(index, n, design, gap=gap))
                 continue
-            section, = candidates
+            (section,) = candidates
             span = document.sections[section]
             first, last = span["first"], span["last"]
             for low, high in uncovered(first, last, covered[design]):
@@ -100,8 +107,7 @@ def fit_selector_gap(gap, render):
     compact.pop("available_sections", None)
     if choices:
         compact["candidate_count"] = len(choices)
-        preview = largest_fit(1, len(choices) - 1,
-                              lambda n: render(None, [dict(compact, candidates=choices[:n])], 0))
+        preview = largest_fit(1, len(choices) - 1, lambda n: render(None, [dict(compact, candidates=choices[:n])], 0))
         if preview is not None:
             return preview
     candidate = render(None, [compact], 0)
@@ -136,12 +142,22 @@ def brief_page(snapshot, db, load_document, references, budget, cursor):
             if next_index < len(parts):
                 following = parts[next_index]
                 token = cursors.encode(next_index, next_position)
-                omitted = dict(reason="budget", reference=following.reference, selection=following.selection,
-                               partial=(following.reference, following.selection) == (part.reference, part.selection))
+                omitted = dict(
+                    reason="budget",
+                    reference=following.reference,
+                    selection=following.selection,
+                    partial=(following.reference, following.selection) == (part.reference, part.selection),
+                )
             new_items = [*items, dict(**origin, **item)] if item is not None else items
             new_gaps = [*gaps, *(dict(**origin, **g) for g in limitations)]
-            payload = dict(snapshot=snapshot.revision, items=new_items, gaps=new_gaps, omitted=omitted,
-                           truncated=bool(token), next_cursor=token)
+            payload = dict(
+                snapshot=snapshot.revision,
+                items=new_items,
+                gaps=new_gaps,
+                omitted=omitted,
+                truncated=bool(token),
+                next_cursor=token,
+            )
             encoded = encode_page(payload)
             if payload["estimated_tokens"] <= budget:
                 return encoded, new_items, new_gaps
