@@ -1,0 +1,102 @@
+{
+  "id": "Q05",
+  "question": "What is unknown about Notion motion timings?",
+  "expected": "The source distinguishes the missing observation from a suggested duration.",
+  "observed": "notion lines 816–821 reconstructed, including “timings not extracted; recommend 150–200ms ease”.",
+  "status": "pass",
+  "image_snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "endpoint": "get_design",
+  "pages": 1,
+  "content_bytes": 857,
+  "response_wire_bytes": 1022,
+  "estimated_tokens": 215,
+  "round_trip_ms": 2.974,
+  "baseline_sources_bytes": {
+    "design-md/notion/DESIGN.md": 35176
+  },
+  "reduction_percent": 97.56,
+  "mcp_resources_read": [],
+  "source_paths_cited": [
+    "design-md/notion/DESIGN.md"
+  ],
+  "steps": [
+    {
+      "page_number": 1,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "get_design",
+          "arguments": {
+            "design": "notion",
+            "sections": [
+              "known_gaps"
+            ]
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 46
+      },
+      "response_id": 46,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "design": "notion",
+            "section": "known_gaps",
+            "text": "## Known Gaps\n\n- Specific dark-mode token values not surfaced beyond hero bands\n- Animation/transition timings not extracted; recommend 150–200ms ease\n- Form validation success state not explicitly captured\n- Pastel-tint mapping (which feature uses which tint) is observation-based — the actual brand library may have more entries\n",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/notion/DESIGN.md",
+              "lines": [
+                816,
+                821
+              ]
+            },
+            "heading": "Known Gaps"
+          }
+        ],
+        "gaps": [
+          {
+            "kind": "source_limitation",
+            "design": "notion",
+            "section": "known_gaps",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/notion/DESIGN.md",
+              "lines": [
+                817,
+                821
+              ]
+            }
+          }
+        ],
+        "truncated": false,
+        "next_cursor": null,
+        "next_uri": null,
+        "estimated_tokens": 215
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/notion/DESIGN.md",
+          "lines": [
+            816,
+            821
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/notion/DESIGN.md#L816-L821"
+        },
+        {
+          "path": "design-md/notion/DESIGN.md",
+          "lines": [
+            817,
+            821
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/notion/DESIGN.md#L817-L821"
+        }
+      ],
+      "content_bytes": 857,
+      "response_wire_bytes": 1022,
+      "round_trip_ms": 2.974
+    }
+  ],
+  "image": "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437"
+}

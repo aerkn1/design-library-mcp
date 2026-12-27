@@ -1,0 +1,214 @@
+{
+  "id": "Q20",
+  "question": "How much text reaches an agent comparing responsive behavior across Linear, Notion and Airbnb?",
+  "expected": "Compare the complete response including all pages and metadata with the three full originals. Verify support for each reported finding.",
+  "observed": "All three complete responsive sections reconstructed, preserving each design’s breakpoints and mobile behavior.",
+  "status": "pass",
+  "image_snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "endpoint": "compare_designs",
+  "pages": 2,
+  "content_bytes": 5315,
+  "response_wire_bytes": 5752,
+  "estimated_tokens": 1330,
+  "round_trip_ms": 3.939,
+  "baseline_sources_bytes": {
+    "design-md/linear.app/DESIGN.md": 24354,
+    "design-md/notion/DESIGN.md": 35176,
+    "design-md/airbnb/DESIGN.md": 30517
+  },
+  "reduction_percent": 94.1,
+  "mcp_resources_read": [],
+  "source_paths_cited": [
+    "design-md/airbnb/DESIGN.md",
+    "design-md/linear.app/DESIGN.md",
+    "design-md/notion/DESIGN.md"
+  ],
+  "steps": [
+    {
+      "page_number": 1,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "compare_designs",
+          "arguments": {
+            "designs": [
+              "linear.app",
+              "notion",
+              "airbnb"
+            ],
+            "dimensions": [
+              {
+                "section": "responsive_behavior"
+              }
+            ]
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 68
+      },
+      "response_id": 68,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "row": 0,
+            "dimension": {
+              "section": "responsive_behavior"
+            },
+            "cells": [
+              {
+                "column": 0,
+                "design": "linear.app",
+                "section": "responsive_behavior",
+                "text": "## Responsive Behavior\n\n### Breakpoints\n\n| Name | Width | Key Changes |\n|---|---|---|\n| Desktop-XL | 1440px | Default desktop layout |\n| Desktop | 1280px | Card grid 3-up maintained |\n| Tablet | 1024px | Card grid 3-up → 2-up |\n| Mobile-Lg | 768px | Pricing comparison becomes accordion; nav hamburger |\n| Mobile | 480px | Single-column; display-xl scales 80px → ~36px |\n\n### Touch Targets\n\n- CTAs hold ≥40px tap height across viewports.\n- Pricing tab pills hold ≥36px tap height; touch viewports grow to ≥44px.\n- Form inputs hold ≥44px tap target on touch.\n\n### Collapsing Strategy\n\n- **Top nav**: links collapse to hamburger below 768px.\n- **Card grids**: 3-up → 2-up at 1024px → 1-up below 768px.\n- **Pricing comparison**: per-tier accordion below 768px.\n- **Display type**: `{typography.display-xl}` 80px scales toward `{typography.display-md}` 40px on mobile.\n\n### Image Behavior\n\n- Product UI screenshots maintain aspect ratio and never crop.\n- Customer logos in the marquee may collapse from 6-up to 3-up below 768px.\n\n",
+                "citation": {
+                  "repository": "VoltAgent/awesome-design-md",
+                  "path": "design-md/linear.app/DESIGN.md",
+                  "lines": [
+                    502,
+                    531
+                  ]
+                },
+                "heading": "Responsive Behavior"
+              },
+              {
+                "column": 1,
+                "design": "notion",
+                "section": "responsive_behavior",
+                "text": "## Responsive Behavior\n\n### Breakpoints\n| Name | Width | Key Changes |\n|---|---|---|\n| Mobile (small) | < 480px | Single column. Hero 36px. Pricing 1-up. |\n| Mobile (large) | 480 – 767px | Feature cards 2-up. Hero 48px. |\n| Tablet | 768 – 1023px | 2-column feature grids. Hero 56px. |\n| Desktop | 1024 – 1279px | 4-tier pricing card row. Hero 72px. |\n| Wide Desktop | ≥ 1280px | Full 80px hero presentation. |\n\n### Touch Targets\n- Buttons render at 40–44px effective height\n- Form inputs render at 44px height\n- Pill tabs ~32px → 44px on mobile\n\n### Collapsing Strategy\n- **Promo banner** stays full-width; truncates at < 480px\n- **Top nav** below 1024px collapses to hamburger\n- **Hero band**: workspace mockup card moves below text/buttons on mobile\n- **Pricing tiers**: 4-column → 2-column tablet → 1-column mobile\n- **Feature cards**: 3-up desktop → 2-up tablet → 1-up mobile\n- **Hero typography**: 80px → 56px → 48px → 36px\n- **Footer**: 6-column desktop → 3-column tablet → accordion mobile\n\n### Image Behavior\n- Workspace mockup card maintains aspect ratio\n- Pastel illustrations inside feature cards scale proportionally\n- Customer logo wall: wordmarks at consistent 60–80px height\n\n",
+                "citation": {
+                  "repository": "VoltAgent/awesome-design-md",
+                  "path": "design-md/notion/DESIGN.md",
+                  "lines": [
+                    776,
+                    805
+                  ]
+                },
+                "heading": "Responsive Behavior"
+              },
+              {
+                "column": 2,
+                "design": "airbnb",
+                "section": "responsive_behavior",
+                "text": "## Responsive Behavior\n\n| Name | Width | Key Changes |\n|---|---|---|\n| Mobile | < 744px | Top nav collapses to logo + hamburger; product tabs hide behind a sheet; search bar collapses to a single tappable pill; property cards stack 1-up; city grid 1-column; listing detail collapses reservation card to a sticky bottom bar. |\n| Tablet | 744–1128px | Top nav keeps product tabs but search bar narrows; property cards 2-up; city grid 2–3 column; reservation card stays sticky right-rail at narrower width. |\n| Desktop | 1128–1440px | Full top nav with three product tabs centered; search bar at full pill width with all 3 segments visible; property cards 4-up; city grid 6-column; listing detail 2-column with reservation rail. |\n| Wide | > 1440px | Content width caps at 1440px on listing/search pages and ~1280px on editorial; gutters absorb the rest. |\n\n### Touch Targets\n- Primary CTAs at minimum 48×48px (above WCAG AAA).\n- Search orb is 48×48px circular — the most-tapped element on the page.\n- Heart save button is 32×32px circular — borderline for AAA but compensated by a generous 12px padding inside the photo card.\n- Date-picker day cells are 40×40px circular.\n\n### Collapsing Strategy\n- Top product tabs collapse into a hamburger sheet below 744px.\n- Search bar's 3 segments collapse into a single-tap entry that opens a full-screen search overlay on mobile.\n- Property and city-link grids drop column counts cleanly at each breakpoint — never reflow rows; always reduce columns.\n",
+                "citation": {
+                  "repository": "VoltAgent/awesome-design-md",
+                  "path": "design-md/airbnb/DESIGN.md",
+                  "lines": [
+                    518,
+                    536
+                  ]
+                },
+                "heading": "Responsive Behavior"
+              }
+            ]
+          }
+        ],
+        "gaps": [],
+        "truncated": true,
+        "next_cursor": "2.29277.22c8f97beffe31af0b337ee6",
+        "estimated_tokens": 1184
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/airbnb/DESIGN.md",
+          "lines": [
+            518,
+            536
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airbnb/DESIGN.md#L518-L536"
+        },
+        {
+          "path": "design-md/linear.app/DESIGN.md",
+          "lines": [
+            502,
+            531
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md#L502-L531"
+        },
+        {
+          "path": "design-md/notion/DESIGN.md",
+          "lines": [
+            776,
+            805
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/notion/DESIGN.md#L776-L805"
+        }
+      ],
+      "content_bytes": 4734,
+      "response_wire_bytes": 5020,
+      "round_trip_ms": 2.456
+    },
+    {
+      "page_number": 2,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "compare_designs",
+          "arguments": {
+            "designs": [
+              "linear.app",
+              "notion",
+              "airbnb"
+            ],
+            "dimensions": [
+              {
+                "section": "responsive_behavior"
+              }
+            ],
+            "cursor": "2.29277.22c8f97beffe31af0b337ee6"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 69
+      },
+      "response_id": 69,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "row": 0,
+            "dimension": {
+              "section": "responsive_behavior"
+            },
+            "cells": [
+              {
+                "column": 2,
+                "design": "airbnb",
+                "section": "responsive_behavior",
+                "text": "- Reservation card on listing detail switches from sticky right-rail to a sticky bottom bar on mobile, carrying just the \"Reserve\" CTA + nightly price summary.\n\n",
+                "citation": {
+                  "repository": "VoltAgent/awesome-design-md",
+                  "path": "design-md/airbnb/DESIGN.md",
+                  "lines": [
+                    537,
+                    538
+                  ]
+                },
+                "heading": "Responsive Behavior"
+              }
+            ]
+          }
+        ],
+        "gaps": [],
+        "truncated": false,
+        "next_cursor": null,
+        "estimated_tokens": 146
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/airbnb/DESIGN.md",
+          "lines": [
+            537,
+            538
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airbnb/DESIGN.md#L537-L538"
+        }
+      ],
+      "content_bytes": 581,
+      "response_wire_bytes": 732,
+      "round_trip_ms": 1.483
+    }
+  ],
+  "image": "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437"
+}

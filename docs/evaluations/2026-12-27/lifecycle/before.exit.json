@@ -1,0 +1,12 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-i",
+    "--network=none",
+    "--read-only",
+    "sha256:20524ee53cca8c5257d36a284235f4c37963564bbb5a962bfdcfa62510eb4708"
+  ],
+  "exit_code": 0
+}

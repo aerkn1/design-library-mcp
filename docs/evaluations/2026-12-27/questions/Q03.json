@@ -1,0 +1,76 @@
+{
+  "id": "Q03",
+  "question": "How does Linear collapse navigation?",
+  "expected": "The collapsing strategy says below 768px. Return the nested section with its source.",
+  "observed": "linear.app lines 520–526 reconstructed, including “hamburger below 768px”.",
+  "status": "pass",
+  "image_snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "endpoint": "resources/read",
+  "pages": 1,
+  "content_bytes": 701,
+  "response_wire_bytes": 923,
+  "estimated_tokens": 176,
+  "round_trip_ms": 3.177,
+  "baseline_sources_bytes": {
+    "design-md/linear.app/DESIGN.md": 24354
+  },
+  "reduction_percent": 97.12,
+  "mcp_resources_read": [
+    "design://linear.app/sections/responsive_behavior%2Fcollapsing_strategy"
+  ],
+  "source_paths_cited": [
+    "design-md/linear.app/DESIGN.md"
+  ],
+  "steps": [
+    {
+      "page_number": 1,
+      "request": {
+        "method": "resources/read",
+        "params": {
+          "uri": "design://linear.app/sections/responsive_behavior%2Fcollapsing_strategy"
+        },
+        "jsonrpc": "2.0",
+        "id": 44
+      },
+      "response_id": 44,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "design": "linear.app",
+            "section": "responsive_behavior/collapsing_strategy",
+            "text": "### Collapsing Strategy\n\n- **Top nav**: links collapse to hamburger below 768px.\n- **Card grids**: 3-up → 2-up at 1024px → 1-up below 768px.\n- **Pricing comparison**: per-tier accordion below 768px.\n- **Display type**: `{typography.display-xl}` 80px scales toward `{typography.display-md}` 40px on mobile.\n\n",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/linear.app/DESIGN.md",
+              "lines": [
+                520,
+                526
+              ]
+            },
+            "heading": "Collapsing Strategy"
+          }
+        ],
+        "gaps": [],
+        "truncated": false,
+        "next_cursor": null,
+        "next_uri": null,
+        "estimated_tokens": 176
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/linear.app/DESIGN.md",
+          "lines": [
+            520,
+            526
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md#L520-L526"
+        }
+      ],
+      "content_bytes": 701,
+      "response_wire_bytes": 923,
+      "round_trip_ms": 3.177
+    }
+  ],
+  "image": "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437"
+}

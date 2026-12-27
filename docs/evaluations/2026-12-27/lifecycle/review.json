@@ -1,0 +1,412 @@
+{
+  "transitions": [
+    {
+      "phase": "before",
+      "image": "sha256:20524ee53cca8c5257d36a284235f4c37963564bbb5a962bfdcfa62510eb4708",
+      "snapshot": "57a564ab52bed28156ffb6547d0a9a2b00f4416a",
+      "startup_ms": 1037.66,
+      "parent_cursor_outcome": "parent continuation recorded",
+      "trace": "before.jsonl"
+    },
+    {
+      "phase": "candidate",
+      "image": "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437",
+      "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+      "startup_ms": 953.17,
+      "parent_cursor_outcome": "parent cursor rejected on candidate",
+      "trace": "candidate.jsonl"
+    },
+    {
+      "phase": "rollback",
+      "image": "sha256:20524ee53cca8c5257d36a284235f4c37963564bbb5a962bfdcfa62510eb4708",
+      "snapshot": "57a564ab52bed28156ffb6547d0a9a2b00f4416a",
+      "startup_ms": 1035.59,
+      "parent_cursor_outcome": "original continuation reproduced byte for byte",
+      "trace": "rollback.jsonl"
+    }
+  ],
+  "added": [],
+  "removed": [],
+  "changed_originals": [],
+  "same_license": true,
+  "changed_surfaces": {
+    "basecamp": [
+      "unknown",
+      "marketing"
+    ],
+    "cursor": [
+      "unknown",
+      "marketing"
+    ],
+    "ferrari": [
+      "unknown",
+      "marketing"
+    ],
+    "figma": [
+      "unknown",
+      "marketing"
+    ],
+    "framer": [
+      "unknown",
+      "marketing"
+    ],
+    "github": [
+      "unknown",
+      "marketing"
+    ],
+    "hashicorp": [
+      "unknown",
+      "marketing"
+    ],
+    "linear.app": [
+      "unknown",
+      "marketing"
+    ],
+    "vite": [
+      "unknown",
+      "marketing"
+    ],
+    "ysl": [
+      "unknown",
+      "ecommerce"
+    ]
+  },
+  "reviewed_partials": [
+    {
+      "design": "elevenlabs",
+      "path": "design-md/elevenlabs/DESIGN.md",
+      "reason": "malformed_yaml",
+      "diagnostic": {
+        "kind": "partial_frontmatter",
+        "design": "elevenlabs",
+        "reason": "malformed_yaml",
+        "citation": {
+          "repository": "VoltAgent/awesome-design-md",
+          "path": "design-md/elevenlabs/DESIGN.md",
+          "lines": [
+            4,
+            4
+          ]
+        }
+      },
+      "first_heading": {
+        "line": 255,
+        "text": "## Overview"
+      },
+      "retained_section": "overview",
+      "sample_citation": {
+        "repository": "VoltAgent/awesome-design-md",
+        "path": "design-md/elevenlabs/DESIGN.md",
+        "lines": [
+          255,
+          271
+        ]
+      },
+      "disposition": "retain original with explicit diagnostic"
+    },
+    {
+      "design": "kraken",
+      "path": "design-md/kraken/DESIGN.md",
+      "reason": "no_overview",
+      "diagnostic": {
+        "kind": "missing_evidence",
+        "design": "kraken",
+        "section": "overview"
+      },
+      "first_heading": {
+        "line": 3,
+        "text": "## 1. Visual Theme & Atmosphere"
+      },
+      "retained_section": "visual_theme_atmosphere",
+      "sample_citation": {
+        "repository": "VoltAgent/awesome-design-md",
+        "path": "design-md/kraken/DESIGN.md",
+        "lines": [
+          3,
+          14
+        ]
+      },
+      "disposition": "retain original with explicit diagnostic"
+    },
+    {
+      "design": "lamborghini",
+      "path": "design-md/lamborghini/DESIGN.md",
+      "reason": "no_overview",
+      "diagnostic": {
+        "kind": "missing_evidence",
+        "design": "lamborghini",
+        "section": "overview"
+      },
+      "first_heading": {
+        "line": 3,
+        "text": "## 1. Visual Theme & Atmosphere"
+      },
+      "retained_section": "visual_theme_atmosphere",
+      "sample_citation": {
+        "repository": "VoltAgent/awesome-design-md",
+        "path": "design-md/lamborghini/DESIGN.md",
+        "lines": [
+          3,
+          21
+        ]
+      },
+      "disposition": "retain original with explicit diagnostic"
+    },
+    {
+      "design": "lovable",
+      "path": "design-md/lovable/DESIGN.md",
+      "reason": "no_overview",
+      "diagnostic": {
+        "kind": "missing_evidence",
+        "design": "lovable",
+        "section": "overview"
+      },
+      "first_heading": {
+        "line": 3,
+        "text": "## 1. Visual Theme & Atmosphere"
+      },
+      "retained_section": "visual_theme_atmosphere",
+      "sample_citation": {
+        "repository": "VoltAgent/awesome-design-md",
+        "path": "design-md/lovable/DESIGN.md",
+        "lines": [
+          3,
+          20
+        ]
+      },
+      "disposition": "retain original with explicit diagnostic"
+    },
+    {
+      "design": "mastercard",
+      "path": "design-md/mastercard/DESIGN.md",
+      "reason": "no_overview",
+      "diagnostic": {
+        "kind": "missing_evidence",
+        "design": "mastercard",
+        "section": "overview"
+      },
+      "first_heading": {
+        "line": 3,
+        "text": "## 1. Visual Theme & Atmosphere"
+      },
+      "retained_section": "visual_theme_atmosphere",
+      "sample_citation": {
+        "repository": "VoltAgent/awesome-design-md",
+        "path": "design-md/mastercard/DESIGN.md",
+        "lines": [
+          3,
+          20
+        ]
+      },
+      "disposition": "retain original with explicit diagnostic"
+    },
+    {
+      "design": "raycast",
+      "path": "design-md/raycast/DESIGN.md",
+      "reason": "malformed_yaml",
+      "diagnostic": {
+        "kind": "partial_frontmatter",
+        "design": "raycast",
+        "reason": "malformed_yaml",
+        "citation": {
+          "repository": "VoltAgent/awesome-design-md",
+          "path": "design-md/raycast/DESIGN.md",
+          "lines": [
+            4,
+            4
+          ]
+        }
+      },
+      "first_heading": {
+        "line": 330,
+        "text": "## Overview"
+      },
+      "retained_section": "overview",
+      "sample_citation": {
+        "repository": "VoltAgent/awesome-design-md",
+        "path": "design-md/raycast/DESIGN.md",
+        "lines": [
+          330,
+          346
+        ]
+      },
+      "disposition": "retain original with explicit diagnostic"
+    },
+    {
+      "design": "runwayml",
+      "path": "design-md/runwayml/DESIGN.md",
+      "reason": "no_overview",
+      "diagnostic": {
+        "kind": "missing_evidence",
+        "design": "runwayml",
+        "section": "overview"
+      },
+      "first_heading": {
+        "line": 3,
+        "text": "## 1. Visual Theme & Atmosphere"
+      },
+      "retained_section": "visual_theme_atmosphere",
+      "sample_citation": {
+        "repository": "VoltAgent/awesome-design-md",
+        "path": "design-md/runwayml/DESIGN.md",
+        "lines": [
+          3,
+          20
+        ]
+      },
+      "disposition": "retain original with explicit diagnostic"
+    },
+    {
+      "design": "sanity",
+      "path": "design-md/sanity/DESIGN.md",
+      "reason": "no_overview",
+      "diagnostic": {
+        "kind": "missing_evidence",
+        "design": "sanity",
+        "section": "overview"
+      },
+      "first_heading": {
+        "line": 3,
+        "text": "## 1. Visual Theme & Atmosphere"
+      },
+      "retained_section": "visual_theme_atmosphere",
+      "sample_citation": {
+        "repository": "VoltAgent/awesome-design-md",
+        "path": "design-md/sanity/DESIGN.md",
+        "lines": [
+          3,
+          20
+        ]
+      },
+      "disposition": "retain original with explicit diagnostic"
+    },
+    {
+      "design": "spotify",
+      "path": "design-md/spotify/DESIGN.md",
+      "reason": "no_overview",
+      "diagnostic": {
+        "kind": "missing_evidence",
+        "design": "spotify",
+        "section": "overview"
+      },
+      "first_heading": {
+        "line": 3,
+        "text": "## 1. Visual Theme & Atmosphere"
+      },
+      "retained_section": "visual_theme_atmosphere",
+      "sample_citation": {
+        "repository": "VoltAgent/awesome-design-md",
+        "path": "design-md/spotify/DESIGN.md",
+        "lines": [
+          3,
+          20
+        ]
+      },
+      "disposition": "retain original with explicit diagnostic"
+    },
+    {
+      "design": "starbucks",
+      "path": "design-md/starbucks/DESIGN.md",
+      "reason": "no_overview",
+      "diagnostic": {
+        "kind": "missing_evidence",
+        "design": "starbucks",
+        "section": "overview"
+      },
+      "first_heading": {
+        "line": 3,
+        "text": "## 1. Visual Theme & Atmosphere"
+      },
+      "retained_section": "visual_theme_atmosphere",
+      "sample_citation": {
+        "repository": "VoltAgent/awesome-design-md",
+        "path": "design-md/starbucks/DESIGN.md",
+        "lines": [
+          3,
+          24
+        ]
+      },
+      "disposition": "retain original with explicit diagnostic"
+    },
+    {
+      "design": "supabase",
+      "path": "design-md/supabase/DESIGN.md",
+      "reason": "malformed_yaml",
+      "diagnostic": {
+        "kind": "partial_frontmatter",
+        "design": "supabase",
+        "reason": "malformed_yaml",
+        "citation": {
+          "repository": "VoltAgent/awesome-design-md",
+          "path": "design-md/supabase/DESIGN.md",
+          "lines": [
+            4,
+            4
+          ]
+        }
+      },
+      "first_heading": {
+        "line": 226,
+        "text": "## Overview"
+      },
+      "retained_section": "overview",
+      "sample_citation": {
+        "repository": "VoltAgent/awesome-design-md",
+        "path": "design-md/supabase/DESIGN.md",
+        "lines": [
+          226,
+          242
+        ]
+      },
+      "disposition": "retain original with explicit diagnostic"
+    },
+    {
+      "design": "tesla",
+      "path": "design-md/tesla/DESIGN.md",
+      "reason": "no_overview",
+      "diagnostic": {
+        "kind": "missing_evidence",
+        "design": "tesla",
+        "section": "overview"
+      },
+      "first_heading": {
+        "line": 3,
+        "text": "## 1. Visual Theme & Atmosphere"
+      },
+      "retained_section": "visual_theme_atmosphere",
+      "sample_citation": {
+        "repository": "VoltAgent/awesome-design-md",
+        "path": "design-md/tesla/DESIGN.md",
+        "lines": [
+          3,
+          21
+        ]
+      },
+      "disposition": "retain original with explicit diagnostic"
+    },
+    {
+      "design": "theverge",
+      "path": "design-md/theverge/DESIGN.md",
+      "reason": "no_overview",
+      "diagnostic": {
+        "kind": "missing_evidence",
+        "design": "theverge",
+        "section": "overview"
+      },
+      "first_heading": {
+        "line": 3,
+        "text": "## 1. Visual Theme & Atmosphere"
+      },
+      "retained_section": "visual_theme_atmosphere",
+      "sample_citation": {
+        "repository": "VoltAgent/awesome-design-md",
+        "path": "design-md/theverge/DESIGN.md",
+        "lines": [
+          3,
+          19
+        ]
+      },
+      "disposition": "retain original with explicit diagnostic"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "Q09",
+  "question": "What happens if a requested token path is absent?",
+  "expected": "Query a confirmed absent key and return a gap without substituting a neighboring value.",
+  "observed": "One explicit missing_evidence gap for the requested Linear path.",
+  "status": "pass",
+  "image_snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "endpoint": "get_design_tokens",
+  "pages": 1,
+  "content_bytes": 240,
+  "response_wire_bytes": 361,
+  "estimated_tokens": 60,
+  "round_trip_ms": 2.25,
+  "baseline_sources_bytes": {
+    "design-md/linear.app/DESIGN.md": 24354
+  },
+  "reduction_percent": 99.01,
+  "mcp_resources_read": [],
+  "source_paths_cited": [],
+  "steps": [
+    {
+      "page_number": 1,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "get_design_tokens",
+          "arguments": {
+            "design": "linear.app",
+            "paths": [
+              [
+                "spacing",
+                "release_unrecorded"
+              ]
+            ]
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 55
+      },
+      "response_id": 55,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [],
+        "gaps": [
+          {
+            "kind": "missing_evidence",
+            "design": "linear.app",
+            "path": [
+              "spacing",
+              "release_unrecorded"
+            ]
+          }
+        ],
+        "truncated": false,
+        "next_cursor": null,
+        "next_uri": null,
+        "estimated_tokens": 60
+      },
+      "sources_cited": [],
+      "content_bytes": 240,
+      "response_wire_bytes": 361,
+      "round_trip_ms": 2.25
+    }
+  ],
+  "image": "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437"
+}

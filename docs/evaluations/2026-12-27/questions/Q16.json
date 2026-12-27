@@ -1,0 +1,130 @@
+{
+  "id": "Q16",
+  "question": "How does medium spacing differ between Linear and Airbnb?",
+  "expected": "Two attributed cells with 16px and 12px. No averaging.",
+  "observed": "Linear 16px at line 125; Airbnb 12px at line 155.",
+  "status": "pass",
+  "image_snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "endpoint": "compare_designs",
+  "pages": 1,
+  "content_bytes": 582,
+  "response_wire_bytes": 763,
+  "estimated_tokens": 146,
+  "round_trip_ms": 2.129,
+  "baseline_sources_bytes": {
+    "design-md/linear.app/DESIGN.md": 24354,
+    "design-md/airbnb/DESIGN.md": 30517
+  },
+  "reduction_percent": 98.94,
+  "mcp_resources_read": [],
+  "source_paths_cited": [
+    "design-md/airbnb/DESIGN.md",
+    "design-md/linear.app/DESIGN.md"
+  ],
+  "steps": [
+    {
+      "page_number": 1,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "compare_designs",
+          "arguments": {
+            "designs": [
+              "linear.app",
+              "airbnb"
+            ],
+            "dimensions": [
+              {
+                "token": [
+                  "spacing",
+                  "md"
+                ]
+              }
+            ]
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 62
+      },
+      "response_id": 62,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "row": 0,
+            "dimension": {
+              "token": [
+                "spacing",
+                "md"
+              ]
+            },
+            "cells": [
+              {
+                "column": 0,
+                "design": "linear.app",
+                "path": [
+                  "spacing",
+                  "md"
+                ],
+                "raw": "16px",
+                "unit": "px",
+                "citation": {
+                  "repository": "VoltAgent/awesome-design-md",
+                  "path": "design-md/linear.app/DESIGN.md",
+                  "lines": [
+                    125,
+                    125
+                  ]
+                }
+              },
+              {
+                "column": 1,
+                "design": "airbnb",
+                "path": [
+                  "spacing",
+                  "md"
+                ],
+                "raw": "12px",
+                "unit": "px",
+                "citation": {
+                  "repository": "VoltAgent/awesome-design-md",
+                  "path": "design-md/airbnb/DESIGN.md",
+                  "lines": [
+                    155,
+                    155
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "gaps": [],
+        "truncated": false,
+        "next_cursor": null,
+        "estimated_tokens": 146
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/airbnb/DESIGN.md",
+          "lines": [
+            155,
+            155
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airbnb/DESIGN.md#L155-L155"
+        },
+        {
+          "path": "design-md/linear.app/DESIGN.md",
+          "lines": [
+            125,
+            125
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md#L125-L125"
+        }
+      ],
+      "content_bytes": 582,
+      "response_wire_bytes": 763,
+      "round_trip_ms": 2.129
+    }
+  ],
+  "image": "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437"
+}

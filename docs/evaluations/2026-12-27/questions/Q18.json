@@ -1,0 +1,318 @@
+{
+  "id": "Q18",
+  "question": "Can I combine Notion typography, Linear spacing and Airbnb's search surface?",
+  "expected": "Supply those selectors in order. Verify independent citations and explicit omissions under the requested budget.",
+  "observed": "Notion typography, Linear spacing and Airbnb Search Surface recovered in caller order.",
+  "status": "pass",
+  "image_snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "endpoint": "compose_design_context",
+  "pages": 3,
+  "content_bytes": 4013,
+  "response_wire_bytes": 4556,
+  "estimated_tokens": 1004,
+  "round_trip_ms": 7.351,
+  "baseline_sources_bytes": {
+    "design-md/notion/DESIGN.md": 35176,
+    "design-md/linear.app/DESIGN.md": 24354,
+    "design-md/airbnb/DESIGN.md": 30517
+  },
+  "reduction_percent": 95.54,
+  "mcp_resources_read": [],
+  "source_paths_cited": [
+    "design-md/airbnb/DESIGN.md",
+    "design-md/linear.app/DESIGN.md",
+    "design-md/notion/DESIGN.md"
+  ],
+  "steps": [
+    {
+      "page_number": 1,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "compose_design_context",
+          "arguments": {
+            "references": [
+              {
+                "design": "notion",
+                "sections": [
+                  "typography"
+                ]
+              },
+              {
+                "design": "linear.app",
+                "paths": [
+                  [
+                    "spacing",
+                    "md"
+                  ]
+                ]
+              },
+              {
+                "design": "airbnb",
+                "components": [
+                  "Search Surface"
+                ]
+              }
+            ],
+            "max_tokens": 400
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 64
+      },
+      "response_id": 64,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "reference": 0,
+            "selection": 0,
+            "design": "notion",
+            "section": "typography",
+            "text": "## Typography\n\n### Font Family\n**Notion Sans** (primary): Notion's custom Inter-based variable typeface. Fallbacks: Inter, -apple-system, system-ui, 'Segoe UI', Helvetica, sans-serif. Humanist-geometric character used across every UI surface.\n\n### Hierarchy\n\n| Token | Size | Weight | Line Height | Letter Spacing | Use |\n|---|---|---|---|---|---|\n| `{typography.hero-display}` | 80px | 600 | 1.05 | -2px | Hero (\"Meet the night shift\") |\n| `{typography.display-lg}` | 56px | 600 | 1.10 | -1px | Section openers |\n| `{typography.heading-1}` | 48px | 600 | 1.15 | -0.5px | Page-level headlines (\"Try for free\") |\n| `{typography.heading-2}` | 36px | 600 | 1.20 | -0.5px | Subsection headlines (\"Keep work moving 24/7\") |\n| `{typography.heading-3}` | 28px | 600 | 1.25 | 0 | Card titles |\n| `{typography.heading-4}` | 22px | 600 | 1.30 | 0 | Feature tile titles |\n| `{typography.heading-5}` | 18px | 600 | 1.40 | 0 | FAQ questions |\n| `{typography.subtitle}` | 18px | 400 | 1.50 | 0 | Hero subtitle |\n| `{typography.body-md}` | 16px | 400 | 1.55 | 0 | Primary body text |\n",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/notion/DESIGN.md",
+              "lines": [
+                527,
+                544
+              ]
+            },
+            "heading": "Typography"
+          }
+        ],
+        "gaps": [],
+        "omitted": {
+          "reason": "budget",
+          "reference": 0,
+          "selection": 0,
+          "partial": true
+        },
+        "truncated": true,
+        "next_cursor": "0.20061.491eb3c123b6385770a57918",
+        "estimated_tokens": 386
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/notion/DESIGN.md",
+          "lines": [
+            527,
+            544
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/notion/DESIGN.md#L527-L544"
+        }
+      ],
+      "content_bytes": 1544,
+      "response_wire_bytes": 1725,
+      "round_trip_ms": 2.692
+    },
+    {
+      "page_number": 2,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "compose_design_context",
+          "arguments": {
+            "references": [
+              {
+                "design": "notion",
+                "sections": [
+                  "typography"
+                ]
+              },
+              {
+                "design": "linear.app",
+                "paths": [
+                  [
+                    "spacing",
+                    "md"
+                  ]
+                ]
+              },
+              {
+                "design": "airbnb",
+                "components": [
+                  "Search Surface"
+                ]
+              }
+            ],
+            "max_tokens": 400,
+            "cursor": "0.20061.491eb3c123b6385770a57918"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 65
+      },
+      "response_id": 65,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "reference": 0,
+            "selection": 0,
+            "design": "notion",
+            "section": "typography",
+            "text": "| `{typography.body-md-medium}` | 16px | 500 | 1.55 | 0 | Body emphasis |\n| `{typography.body-sm}` | 14px | 400 | 1.50 | 0 | Secondary body |\n| `{typography.body-sm-medium}` | 14px | 500 | 1.50 | 0 | Active sidebar, button labels |\n| `{typography.caption-bold}` | 13px | 600 | 1.40 | 0 | Badge labels |\n| `{typography.button-md}` | 14px | 500 | 1.30 | 0 | Button labels |\n\n### Principles\n- Tight hero leading (1.05) on 80px display\n- Negative letter-spacing on display sizes (-2px to -0.5px)\n- Generous body leading (1.55) for documentation readability\n- 600 weight for headlines + 500 for buttons; 400 body\n\n",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/notion/DESIGN.md",
+              "lines": [
+                545,
+                556
+              ]
+            },
+            "heading": "Typography",
+            "table_header": {
+              "citation": {
+                "repository": "VoltAgent/awesome-design-md",
+                "path": "design-md/notion/DESIGN.md",
+                "lines": [
+                  534,
+                  535
+                ]
+              },
+              "text": "| Token | Size | Weight | Line Height | Letter Spacing | Use |\n|---|---|---|---|---|---|\n"
+            }
+          },
+          {
+            "reference": 1,
+            "selection": 0,
+            "design": "linear.app",
+            "path": [
+              "spacing",
+              "md"
+            ],
+            "raw": "16px",
+            "unit": "px",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/linear.app/DESIGN.md",
+              "lines": [
+                125,
+                125
+              ]
+            }
+          }
+        ],
+        "gaps": [],
+        "omitted": {
+          "reason": "budget",
+          "reference": 2,
+          "selection": 0,
+          "partial": false
+        },
+        "truncated": true,
+        "next_cursor": "2.0.ccd0622aff363aa69c5d6077",
+        "estimated_tokens": 378
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/linear.app/DESIGN.md",
+          "lines": [
+            125,
+            125
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md#L125-L125"
+        },
+        {
+          "path": "design-md/notion/DESIGN.md",
+          "lines": [
+            534,
+            535
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/notion/DESIGN.md#L534-L535"
+        },
+        {
+          "path": "design-md/notion/DESIGN.md",
+          "lines": [
+            545,
+            556
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/notion/DESIGN.md#L545-L556"
+        }
+      ],
+      "content_bytes": 1512,
+      "response_wire_bytes": 1729,
+      "round_trip_ms": 2.689
+    },
+    {
+      "page_number": 3,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "compose_design_context",
+          "arguments": {
+            "references": [
+              {
+                "design": "notion",
+                "sections": [
+                  "typography"
+                ]
+              },
+              {
+                "design": "linear.app",
+                "paths": [
+                  [
+                    "spacing",
+                    "md"
+                  ]
+                ]
+              },
+              {
+                "design": "airbnb",
+                "components": [
+                  "Search Surface"
+                ]
+              }
+            ],
+            "max_tokens": 400,
+            "cursor": "2.0.ccd0622aff363aa69c5d6077"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 66
+      },
+      "response_id": 66,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "reference": 2,
+            "selection": 0,
+            "design": "airbnb",
+            "section": "components/search_surface",
+            "text": "### Search Surface\n\n**`search-bar-pill`** — The signature global search bar. White fill, 9999px radius, 64px height, 1px hairline 1px-shadow border. Internally divided by vertical hairline rules into `{component.search-field-segment}` cells (Where / When / Who). Each segment holds an uppercase caption label above a placeholder line in `{typography.caption}`.\n\n**`search-orb`** — The circular Rausch orb terminating the right edge of the search bar. 48×48px, fully rounded, white magnifying-glass icon centered. The hottest single color moment on the homepage.\n\n",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/airbnb/DESIGN.md",
+              "lines": [
+                464,
+                469
+              ]
+            },
+            "heading": "Search Surface"
+          }
+        ],
+        "gaps": [],
+        "omitted": null,
+        "truncated": false,
+        "next_cursor": null,
+        "estimated_tokens": 240
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/airbnb/DESIGN.md",
+          "lines": [
+            464,
+            469
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airbnb/DESIGN.md#L464-L469"
+        }
+      ],
+      "content_bytes": 957,
+      "response_wire_bytes": 1102,
+      "round_trip_ms": 1.97
+    }
+  ],
+  "image": "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437"
+}

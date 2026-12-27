@@ -1,0 +1,5 @@
+# The comparison fixture exercises byte-preserving reads across mixed line endings.
+tests/fixtures/compare/design-md/fern/DESIGN.md -text whitespace=cr-at-eol
+
+# Preserve measured protocol bytes and their per-message lengths on every checkout.
+docs/evaluations/**/*.jsonl -text

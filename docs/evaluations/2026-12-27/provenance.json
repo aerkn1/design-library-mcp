@@ -1,0 +1,47 @@
+{
+  "revision": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "matched_originals": 134,
+  "matched_license": true,
+  "database_integrity": "ok",
+  "manifest_sha256": "dd8ef1939429e3a8913b6af189425ffac15b3b9e824817eb4e4476883d41fcdb",
+  "db_counts": {
+    "designs": 134,
+    "tokens": 32850,
+    "search": 12929
+  },
+  "build_inputs_sha256": {
+    "Dockerfile": "0155a094a590a200dbf6800a52732ddceacdba651c0ffceb74eb84b84e0d4c98",
+    "requirements-build.txt": "5241773ec196416ec02cecfc19d3bd96b17c840742c0930a5fa4af0b5e703cd2",
+    "requirements-test.txt": "4bfd920085ce37fe20c4ee52e13275e6e80e7e01ee61284e884d1e9fc55f455d",
+    "requirements.txt": "47ce4a3c7dbc5de664afecd280656b2b0295dcd5cdc5a1b9091a5af8042f9800",
+    "design_library/brief.py": "18683356330ae588206e7b50a0e541c6fe104371d94665f2a85da4ec2ea91062",
+    "design_library/build.py": "119078369a451c987150faca93b161998d20725377fc977d03815717ee427547",
+    "design_library/comparison.py": "44715af379efe79bb7297af47b822cde109fec45e371a5907d4b36440fa5a30a",
+    "design_library/discovery.py": "fb7fa441ef131718a2d008054d0a9bf6d64751521e12b928c425c3b2a5f62364",
+    "design_library/frontmatter.py": "7f4ec384e1b3010bbf61b83bfdf91928c3ea7fb35a340251f1fc9d88c67073bb",
+    "design_library/library.py": "e192c04449514fd36be7d223d467f07103cffbdda19d7b875074b0197437a20d",
+    "design_library/metadata.py": "7bc994b6f21221d1e653908143b1caf4d2c092ea20d583be766477782edcd9c9",
+    "design_library/paging.py": "a3793becfa972d4f463c9a02840956ccf45ad7de4612f9c4a445ac023d42e0cc",
+    "design_library/passages.py": "1d0e137f7ab7fdb7da9730f66adae54e778577d79a72a31c93aff172de0bbb38",
+    "design_library/patterns.py": "3dfd6893e0b45c464b9c8fa0027446481483a1b2dda05ec4c516cbe43203e40c",
+    "design_library/search_index.py": "f5ea6898cbd5a9a96d4715fe489f448d0a4a6c03052675937bc03f922c959df5",
+    "design_library/selectors.py": "49ce7666464e22f4cc7af3fd506331dad826f91535359a131bbf4d1703eb1ba5",
+    "design_library/server.py": "4b2c160f457b915da4756f4b73d84d1d3aa69e141df1085501a0a6e52492ccbc",
+    "design_library/sources.py": "d41fa6fae32b7117d4ee2666484c9518a2a2e3e76706d037fa7ef705fcfa5136",
+    "design_library/token_reads.py": "bbe7b99fe560dea8bfa95ef7e5fcb9b37797a78c9d5cf3a474232d4e5001d48d"
+  },
+  "compiler_host": {
+    "os": "Darwin",
+    "architecture": "arm64",
+    "python": "3.13.13",
+    "sqlite": "3.51.3",
+    "packages": {
+      "markdown-it-py": "3.0.0",
+      "mdurl": "0.1.2",
+      "PyYAML": "6.0.3",
+      "mcp": "1.26.0",
+      "pytest": "8.4.2"
+    }
+  },
+  "runtime_lock_verified": true
+}

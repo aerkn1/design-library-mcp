@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!LICENSE
+!requirements.txt
+!requirements-build.txt
+!design_library/
+!design_library/*.py
+!fixtures/
+!fixtures/**
+.skills

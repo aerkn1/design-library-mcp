@@ -1,0 +1,80 @@
+{
+  "id": "Q04",
+  "question": "How does Airbnb document its mobile breakpoint?",
+  "expected": "The responsive table covers widths below 744px without requiring a Breakpoints subheading.",
+  "observed": "airbnb lines 518–538 reconstructed, including “| Mobile | < 744px”.",
+  "status": "pass",
+  "image_snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "endpoint": "get_design",
+  "pages": 1,
+  "content_bytes": 2045,
+  "response_wire_bytes": 2205,
+  "estimated_tokens": 512,
+  "round_trip_ms": 2.823,
+  "baseline_sources_bytes": {
+    "design-md/airbnb/DESIGN.md": 30517
+  },
+  "reduction_percent": 93.3,
+  "mcp_resources_read": [],
+  "source_paths_cited": [
+    "design-md/airbnb/DESIGN.md"
+  ],
+  "steps": [
+    {
+      "page_number": 1,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "get_design",
+          "arguments": {
+            "design": "airbnb",
+            "sections": [
+              "responsive_behavior"
+            ]
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 45
+      },
+      "response_id": 45,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "design": "airbnb",
+            "section": "responsive_behavior",
+            "text": "## Responsive Behavior\n\n| Name | Width | Key Changes |\n|---|---|---|\n| Mobile | < 744px | Top nav collapses to logo + hamburger; product tabs hide behind a sheet; search bar collapses to a single tappable pill; property cards stack 1-up; city grid 1-column; listing detail collapses reservation card to a sticky bottom bar. |\n| Tablet | 744–1128px | Top nav keeps product tabs but search bar narrows; property cards 2-up; city grid 2–3 column; reservation card stays sticky right-rail at narrower width. |\n| Desktop | 1128–1440px | Full top nav with three product tabs centered; search bar at full pill width with all 3 segments visible; property cards 4-up; city grid 6-column; listing detail 2-column with reservation rail. |\n| Wide | > 1440px | Content width caps at 1440px on listing/search pages and ~1280px on editorial; gutters absorb the rest. |\n\n### Touch Targets\n- Primary CTAs at minimum 48×48px (above WCAG AAA).\n- Search orb is 48×48px circular — the most-tapped element on the page.\n- Heart save button is 32×32px circular — borderline for AAA but compensated by a generous 12px padding inside the photo card.\n- Date-picker day cells are 40×40px circular.\n\n### Collapsing Strategy\n- Top product tabs collapse into a hamburger sheet below 744px.\n- Search bar's 3 segments collapse into a single-tap entry that opens a full-screen search overlay on mobile.\n- Property and city-link grids drop column counts cleanly at each breakpoint — never reflow rows; always reduce columns.\n- Reservation card on listing detail switches from sticky right-rail to a sticky bottom bar on mobile, carrying just the \"Reserve\" CTA + nightly price summary.\n\n",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/airbnb/DESIGN.md",
+              "lines": [
+                518,
+                538
+              ]
+            },
+            "heading": "Responsive Behavior"
+          }
+        ],
+        "gaps": [],
+        "truncated": false,
+        "next_cursor": null,
+        "next_uri": null,
+        "estimated_tokens": 512
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/airbnb/DESIGN.md",
+          "lines": [
+            518,
+            538
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airbnb/DESIGN.md#L518-L538"
+        }
+      ],
+      "content_bytes": 2045,
+      "response_wire_bytes": 2205,
+      "round_trip_ms": 2.823
+    }
+  ],
+  "image": "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437"
+}

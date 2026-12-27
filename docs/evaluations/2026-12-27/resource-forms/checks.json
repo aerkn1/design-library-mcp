@@ -1,0 +1,12 @@
+{
+  "overview": {
+    "equivalent_tool": "get_design",
+    "pages": 1,
+    "content_equal": true
+  },
+  "tokens": {
+    "equivalent_tool": "get_design_tokens",
+    "pages": 9,
+    "content_equal": true
+  }
+}

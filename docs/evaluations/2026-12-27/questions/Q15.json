@@ -1,0 +1,232 @@
+{
+  "id": "Q15",
+  "question": "Which form passages occur in Notion and Airbnb?",
+  "expected": "Search `forms` across both. Match Inputs & Forms and Forms while preserving the headings.",
+  "observed": "notion Inputs & Forms, line 664; airbnb Forms, line 510.",
+  "status": "pass",
+  "image_snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "endpoint": "search_patterns",
+  "pages": 1,
+  "content_bytes": 2318,
+  "response_wire_bytes": 2655,
+  "estimated_tokens": 580,
+  "round_trip_ms": 4.41,
+  "baseline_sources_bytes": {
+    "design-md/notion/DESIGN.md": 35176,
+    "design-md/airbnb/DESIGN.md": 30517
+  },
+  "reduction_percent": 96.47,
+  "mcp_resources_read": [],
+  "source_paths_cited": [
+    "design-md/airbnb/DESIGN.md",
+    "design-md/notion/DESIGN.md"
+  ],
+  "steps": [
+    {
+      "page_number": 1,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "search_patterns",
+          "arguments": {
+            "query": "forms",
+            "designs": [
+              "notion",
+              "airbnb"
+            ]
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 61
+      },
+      "response_id": 61,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "design": "airbnb",
+            "section": "components/forms",
+            "text": "**`text-input`** — White surface, 1px hairline outline, `{rounded.sm}` 8px radius, 56px height, 14×12px padding. Stacked label above (in `{typography.caption}` muted), placeholder text in `{typography.body-md}` muted. On focus, the border thickens to 2px i",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/airbnb/DESIGN.md",
+              "lines": [
+                510,
+                510
+              ]
+            },
+            "fragment": {
+              "start": 26843,
+              "end": 27099
+            },
+            "heading_path": [
+              "Components",
+              "Forms"
+            ],
+            "matched_field": "heading",
+            "match_lines": [
+              508,
+              508
+            ],
+            "surface": "unknown"
+          },
+          {
+            "design": "notion",
+            "section": "components/inputs_forms",
+            "text": "**`text-input`** — Standard text field.\n",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/notion/DESIGN.md",
+              "lines": [
+                664,
+                664
+              ]
+            },
+            "heading_path": [
+              "Components",
+              "Inputs & Forms"
+            ],
+            "matched_field": "heading",
+            "match_lines": [
+              662,
+              662
+            ],
+            "surface": "unknown"
+          },
+          {
+            "design": "notion",
+            "section": "responsive_behavior/touch_targets",
+            "text": "- Form inputs render at 44px height\n",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/notion/DESIGN.md",
+              "lines": [
+                789,
+                789
+              ]
+            },
+            "heading_path": [
+              "Responsive Behavior",
+              "Touch Targets"
+            ],
+            "matched_field": "body",
+            "match_lines": [
+              788,
+              790
+            ],
+            "surface": "unknown"
+          },
+          {
+            "design": "notion",
+            "section": "known_gaps",
+            "text": "- Form validation success state not explicitly captured\n",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/notion/DESIGN.md",
+              "lines": [
+                820,
+                820
+              ]
+            },
+            "heading_path": [
+              "Known Gaps"
+            ],
+            "matched_field": "body",
+            "match_lines": [
+              818,
+              821
+            ],
+            "surface": "unknown"
+          },
+          {
+            "design": "airbnb",
+            "section": "colors/semantic",
+            "text": "- **Error** (`{colors.primary-error-text}` — #c13515): Inline error text for form validation. Distinct from Rausch — slightly darker, more saturated red.\n",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/airbnb/DESIGN.md",
+              "lines": [
+                375,
+                375
+              ]
+            },
+            "heading_path": [
+              "Colors",
+              "Semantic"
+            ],
+            "matched_field": "body",
+            "match_lines": [
+              375,
+              377
+            ],
+            "surface": "unknown"
+          }
+        ],
+        "gaps": [
+          {
+            "kind": "source_limitation",
+            "design": "notion",
+            "section": "known_gaps",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/notion/DESIGN.md",
+              "lines": [
+                820,
+                820
+              ]
+            }
+          }
+        ],
+        "truncated": false,
+        "next_cursor": null,
+        "estimated_tokens": 580
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/airbnb/DESIGN.md",
+          "lines": [
+            375,
+            375
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airbnb/DESIGN.md#L375-L375"
+        },
+        {
+          "path": "design-md/airbnb/DESIGN.md",
+          "lines": [
+            510,
+            510
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airbnb/DESIGN.md#L510-L510"
+        },
+        {
+          "path": "design-md/notion/DESIGN.md",
+          "lines": [
+            664,
+            664
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/notion/DESIGN.md#L664-L664"
+        },
+        {
+          "path": "design-md/notion/DESIGN.md",
+          "lines": [
+            789,
+            789
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/notion/DESIGN.md#L789-L789"
+        },
+        {
+          "path": "design-md/notion/DESIGN.md",
+          "lines": [
+            820,
+            820
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/notion/DESIGN.md#L820-L820"
+        }
+      ],
+      "content_bytes": 2318,
+      "response_wire_bytes": 2655,
+      "round_trip_ms": 4.41
+    }
+  ],
+  "image": "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437"
+}

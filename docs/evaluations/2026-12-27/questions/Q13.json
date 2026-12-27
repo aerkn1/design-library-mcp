@@ -1,0 +1,261 @@
+{
+  "id": "Q13",
+  "question": "Where do Airbnb and Linear describe navigation?",
+  "expected": "Restrict the search to both IDs. Retrieve Top Navigation and Navigation with distinct source paths.",
+  "observed": "airbnb Top Navigation, line 472; linear.app Navigation, line 472.",
+  "status": "pass",
+  "image_snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "endpoint": "search_patterns",
+  "pages": 1,
+  "content_bytes": 3098,
+  "response_wire_bytes": 3465,
+  "estimated_tokens": 775,
+  "round_trip_ms": 6.446,
+  "baseline_sources_bytes": {
+    "design-md/airbnb/DESIGN.md": 30517,
+    "design-md/linear.app/DESIGN.md": 24354
+  },
+  "reduction_percent": 94.35,
+  "mcp_resources_read": [],
+  "source_paths_cited": [
+    "design-md/airbnb/DESIGN.md",
+    "design-md/linear.app/DESIGN.md"
+  ],
+  "steps": [
+    {
+      "page_number": 1,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "search_patterns",
+          "arguments": {
+            "query": "navigation",
+            "designs": [
+              "airbnb",
+              "linear.app"
+            ]
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 59
+      },
+      "response_id": 59,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "design": "linear.app",
+            "section": "components/navigation",
+            "text": "**`top-nav`** — Sticky dark bar with the Linear wordmark left, primary nav links centered, and a `button-secondary` (\"Sign in\") + `button-primary` (\"Get started\") pair right.\n",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/linear.app/DESIGN.md",
+              "lines": [
+                472,
+                472
+              ]
+            },
+            "heading_path": [
+              "Components",
+              "Navigation"
+            ],
+            "matched_field": "heading",
+            "match_lines": [
+              470,
+              470
+            ],
+            "surface": "marketing",
+            "surface_citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/linear.app/DESIGN.md",
+              "lines": [
+                4,
+                4
+              ]
+            }
+          },
+          {
+            "design": "airbnb",
+            "section": "components/navigation",
+            "text": "**`top-nav`** — White surface, 80px height, 1px bottom hairline. The Airbnb wordmark sits flush left, the three product tabs (Homes / Experiences / Services) sit in the dead center, and account utilities (host link, language globe, account menu) sit flush ",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/airbnb/DESIGN.md",
+              "lines": [
+                472,
+                472
+              ]
+            },
+            "fragment": {
+              "start": 23431,
+              "end": 23687
+            },
+            "heading_path": [
+              "Components",
+              "Top Navigation"
+            ],
+            "matched_field": "heading",
+            "match_lines": [
+              470,
+              470
+            ],
+            "surface": "unknown"
+          },
+          {
+            "design": "airbnb",
+            "section": "typography/font_family",
+            "text": "bnb Cereal VF** for everything — display, body, navigation, captions, microcopy. Fallbacks walk `Circular, -apple-system, system-ui, Roboto, \"Helvetica Neue\", sans-serif`. **Circular** is the historic in-house typeface still kept as the first non-variable ",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/airbnb/DESIGN.md",
+              "lines": [
+                385,
+                385
+              ]
+            },
+            "fragment": {
+              "start": 16061,
+              "end": 16317
+            },
+            "heading_path": [
+              "Typography",
+              "Font Family"
+            ],
+            "matched_field": "body",
+            "match_lines": [
+              385,
+              385
+            ],
+            "surface": "unknown"
+          },
+          {
+            "design": "airbnb",
+            "section": "components/navigation",
+            "text": "**`product-tab-active`** — Ink label in `{typography.nav-link}`, 32px hand-illustrated icon, 2px ink underline rule beneath the icon-label pair.\n",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/airbnb/DESIGN.md",
+              "lines": [
+                474,
+                474
+              ]
+            },
+            "heading_path": [
+              "Components",
+              "Top Navigation"
+            ],
+            "matched_field": "body",
+            "match_lines": [
+              474,
+              474
+            ],
+            "surface": "unknown"
+          },
+          {
+            "design": "airbnb",
+            "section": "responsive_behavior",
+            "text": "| Mobile | < 744px | Top nav collapses to logo + hamburger; product tabs hide behind a sheet; search bar collapses to a single tappable pill; property cards stack 1-up; city grid 1-column; listing detail collapses reservation card to a sticky bottom bar. |",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/airbnb/DESIGN.md",
+              "lines": [
+                522,
+                522
+              ]
+            },
+            "fragment": {
+              "start": 27856,
+              "end": 28112
+            },
+            "table_header": {
+              "citation": {
+                "repository": "VoltAgent/awesome-design-md",
+                "path": "design-md/airbnb/DESIGN.md",
+                "lines": [
+                  520,
+                  521
+                ]
+              },
+              "text": "| Name | Width | Key Changes |\n|---|---|---|\n"
+            },
+            "heading_path": [
+              "Responsive Behavior"
+            ],
+            "matched_field": "body",
+            "match_lines": [
+              520,
+              525
+            ],
+            "surface": "unknown"
+          }
+        ],
+        "gaps": [],
+        "truncated": false,
+        "next_cursor": null,
+        "estimated_tokens": 775
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/airbnb/DESIGN.md",
+          "lines": [
+            385,
+            385
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airbnb/DESIGN.md#L385-L385"
+        },
+        {
+          "path": "design-md/airbnb/DESIGN.md",
+          "lines": [
+            472,
+            472
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airbnb/DESIGN.md#L472-L472"
+        },
+        {
+          "path": "design-md/airbnb/DESIGN.md",
+          "lines": [
+            474,
+            474
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airbnb/DESIGN.md#L474-L474"
+        },
+        {
+          "path": "design-md/airbnb/DESIGN.md",
+          "lines": [
+            520,
+            521
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airbnb/DESIGN.md#L520-L521"
+        },
+        {
+          "path": "design-md/airbnb/DESIGN.md",
+          "lines": [
+            522,
+            522
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airbnb/DESIGN.md#L522-L522"
+        },
+        {
+          "path": "design-md/linear.app/DESIGN.md",
+          "lines": [
+            4,
+            4
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md#L4-L4"
+        },
+        {
+          "path": "design-md/linear.app/DESIGN.md",
+          "lines": [
+            472,
+            472
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md#L472-L472"
+        }
+      ],
+      "content_bytes": 3098,
+      "response_wire_bytes": 3465,
+      "round_trip_ms": 6.446
+    }
+  ],
+  "image": "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437"
+}

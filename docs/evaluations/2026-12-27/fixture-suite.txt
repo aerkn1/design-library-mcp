@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.13, pytest-8.4.2, pluggy-1.6.0 -- /opt/runtime/bin/python
+rootdir: /app
+plugins: anyio-4.12.1
+collecting ... collected 24 items
+
+tests/test_brief.py::test_brief_session PASSED                           [  4%]
+tests/test_brief.py::test_many_candidates_and_stale_cursor PASSED        [  8%]
+tests/test_build.py::test_build_preserves_fixture_and_accounts_for_it PASSED [ 12%]
+tests/test_build.py::test_rejects_symlink_without_publishing PASSED      [ 16%]
+tests/test_catalog.py::test_refresh_and_catalog PASSED                   [ 20%]
+tests/test_catalog.py::test_rejects_bad_candidates_and_preserves_previous_snapshot PASSED [ 25%]
+tests/test_catalog.py::test_damaged_source_stops_server PASSED           [ 29%]
+tests/test_catalog.py::test_partial_metadata_retains_original_and_available_overview PASSED [ 33%]
+tests/test_catalog.py::test_empty_collection_has_no_publishable_candidate PASSED [ 37%]
+tests/test_catalog.py::test_damaged_database_stops_server PASSED         [ 41%]
+tests/test_catalog.py::test_rejects_colliding_ids PASSED                 [ 45%]
+tests/test_catalog.py::test_missing_license_alone_rejects_candidate PASSED [ 50%]
+tests/test_compare.py::test_compare_session PASSED                       [ 54%]
+tests/test_compare.py::test_comparison_cursor_rejects_changed_original PASSED [ 58%]
+tests/test_compare.py::test_oversized_comparison_scalar PASSED           [ 62%]
+tests/test_patterns.py::test_pattern_passages PASSED                     [ 66%]
+tests/test_search.py::test_discovery_session PASSED                      [ 70%]
+tests/test_search.py::test_search_cursor_is_scoped_to_snapshot PASSED    [ 75%]
+tests/test_sections.py::test_bounded_reads PASSED                        [ 79%]
+tests/test_sections.py::test_cursor_rejects_changed_source_with_same_revision PASSED [ 83%]
+tests/test_stdio.py::test_fixture_session PASSED                         [ 87%]
+tests/test_stdio.py::test_protocol_stdout_and_clean_exit PASSED          [ 91%]
+tests/test_tokens.py::test_token_session PASSED                          [ 95%]
+tests/test_tokens.py::test_oversized_multiline_scalar PASSED             [100%]
+
+============================= 24 passed in 27.70s ==============================

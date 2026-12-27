@@ -1,0 +1,177 @@
+{
+  "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "counts": {
+    "discovered": 134,
+    "complete": 121,
+    "partial": 13,
+    "rejected": 0
+  },
+  "complete": [
+    "1win",
+    "airbnb",
+    "airtable",
+    "algolia",
+    "aljazeera",
+    "anthropic",
+    "apple",
+    "arc",
+    "basecamp",
+    "binance",
+    "bitbucket",
+    "bmw",
+    "bmw-m",
+    "bugatti",
+    "cal",
+    "character",
+    "chase",
+    "circleci",
+    "claude",
+    "clay",
+    "clickhouse",
+    "cohere",
+    "coinbase",
+    "composio",
+    "cursor",
+    "databricks",
+    "deepseek",
+    "dell-1996",
+    "deloitte",
+    "dji",
+    "docker",
+    "dribbble",
+    "expo",
+    "ferrari",
+    "figma",
+    "framer",
+    "gamma",
+    "gemini",
+    "ghost",
+    "gitbook",
+    "github",
+    "gitlab",
+    "hashicorp",
+    "hp",
+    "huggingface",
+    "ibm",
+    "intercom",
+    "jenkins",
+    "jobright",
+    "langchain",
+    "linear.app",
+    "loom",
+    "mckinsey",
+    "mercury",
+    "meta",
+    "midjourney",
+    "minimax",
+    "mintlify",
+    "miro",
+    "mistral.ai",
+    "mixpanel",
+    "monday",
+    "mongodb",
+    "mydealz",
+    "nerdwallet",
+    "netlify",
+    "nike",
+    "nintendo-2001",
+    "notion",
+    "nuxt",
+    "nvidia",
+    "ollama",
+    "openai",
+    "opencode.ai",
+    "oracle",
+    "oura",
+    "palantir",
+    "paypal",
+    "perplexity",
+    "pinterest",
+    "planetscale",
+    "playstation",
+    "posthog",
+    "prisma",
+    "ramp",
+    "renault",
+    "replicate",
+    "replit",
+    "resend",
+    "retool",
+    "revolut",
+    "sap",
+    "sentry",
+    "shopify",
+    "sketch",
+    "slack",
+    "snowflake",
+    "spacex",
+    "squareup",
+    "storybook",
+    "stripe",
+    "suno",
+    "superhuman",
+    "svelte",
+    "tailwindcss",
+    "threads",
+    "todoist",
+    "together.ai",
+    "uber",
+    "v0",
+    "vercel",
+    "vite",
+    "vodafone",
+    "voltagent",
+    "warp",
+    "webflow",
+    "wired",
+    "wise",
+    "x.ai",
+    "ysl",
+    "zapier"
+  ],
+  "partial": {
+    "elevenlabs": [
+      "malformed_yaml"
+    ],
+    "kraken": [
+      "no_overview"
+    ],
+    "lamborghini": [
+      "no_overview"
+    ],
+    "lovable": [
+      "no_overview"
+    ],
+    "mastercard": [
+      "no_overview"
+    ],
+    "raycast": [
+      "malformed_yaml"
+    ],
+    "runwayml": [
+      "no_overview"
+    ],
+    "sanity": [
+      "no_overview"
+    ],
+    "spotify": [
+      "no_overview"
+    ],
+    "starbucks": [
+      "no_overview"
+    ],
+    "supabase": [
+      "malformed_yaml"
+    ],
+    "tesla": [
+      "no_overview"
+    ],
+    "theverge": [
+      "no_overview"
+    ]
+  },
+  "rejected": {},
+  "fts5": true,
+  "python": "3.13.13",
+  "sqlite": "3.51.3"
+}

@@ -1,0 +1,88 @@
+{
+  "id": "Q14",
+  "question": "How does Airbnb search change on mobile?",
+  "expected": "Query `search overlay` within Airbnb. Show the mobile transition in the responsive evidence.",
+  "observed": "airbnb Collapsing Strategy, line 535.",
+  "status": "pass",
+  "image_snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "endpoint": "search_patterns",
+  "pages": 1,
+  "content_bytes": 566,
+  "response_wire_bytes": 712,
+  "estimated_tokens": 142,
+  "round_trip_ms": 2.946,
+  "baseline_sources_bytes": {
+    "design-md/airbnb/DESIGN.md": 30517
+  },
+  "reduction_percent": 98.15,
+  "mcp_resources_read": [],
+  "source_paths_cited": [
+    "design-md/airbnb/DESIGN.md"
+  ],
+  "steps": [
+    {
+      "page_number": 1,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "search_patterns",
+          "arguments": {
+            "query": "search overlay",
+            "designs": [
+              "airbnb"
+            ]
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 60
+      },
+      "response_id": 60,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "design": "airbnb",
+            "section": "responsive_behavior/collapsing_strategy",
+            "text": "- Search bar's 3 segments collapse into a single-tap entry that opens a full-screen search overlay on mobile.\n",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/airbnb/DESIGN.md",
+              "lines": [
+                535,
+                535
+              ]
+            },
+            "heading_path": [
+              "Responsive Behavior",
+              "Collapsing Strategy"
+            ],
+            "matched_field": "body",
+            "match_lines": [
+              534,
+              537
+            ],
+            "surface": "unknown"
+          }
+        ],
+        "gaps": [],
+        "truncated": false,
+        "next_cursor": null,
+        "estimated_tokens": 142
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/airbnb/DESIGN.md",
+          "lines": [
+            535,
+            535
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airbnb/DESIGN.md#L535-L535"
+        }
+      ],
+      "content_bytes": 566,
+      "response_wire_bytes": 712,
+      "round_trip_ms": 2.946
+    }
+  ],
+  "image": "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437"
+}

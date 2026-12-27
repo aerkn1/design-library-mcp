@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "design-library": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437"
+      ]
+    }
+  }
+}

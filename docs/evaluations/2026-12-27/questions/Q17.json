@@ -1,0 +1,137 @@
+{
+  "id": "Q17",
+  "question": "Do Linear and Stripe both include a Known Gaps section?",
+  "expected": "Linear has the section. Stripe lacks the heading. Do not infer complete coverage from that absence.",
+  "observed": "Linear’s cited Known Gaps section and a missing section cell for Stripe.",
+  "status": "pass",
+  "image_snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "endpoint": "compare_designs",
+  "pages": 1,
+  "content_bytes": 1559,
+  "response_wire_bytes": 1779,
+  "estimated_tokens": 390,
+  "round_trip_ms": 2.639,
+  "baseline_sources_bytes": {
+    "design-md/linear.app/DESIGN.md": 24354,
+    "design-md/stripe/DESIGN.md": 24606
+  },
+  "reduction_percent": 96.82,
+  "mcp_resources_read": [],
+  "source_paths_cited": [
+    "design-md/linear.app/DESIGN.md"
+  ],
+  "steps": [
+    {
+      "page_number": 1,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "compare_designs",
+          "arguments": {
+            "designs": [
+              "linear.app",
+              "stripe"
+            ],
+            "dimensions": [
+              {
+                "section": "known_gaps"
+              }
+            ]
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 63
+      },
+      "response_id": 63,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "row": 0,
+            "dimension": {
+              "section": "known_gaps"
+            },
+            "cells": [
+              {
+                "column": 0,
+                "design": "linear.app",
+                "section": "known_gaps",
+                "text": "## Known Gaps\n\n- The four-step surface ladder values are extracted directly from Linear's `--color-bg-level-3`, `--color-line-tint`, etc. CSS variables; they are Linear's canonical surface spec.\n- Form-field error and validation styling is not visible on the inspected pages.\n- Light mode is not documented because the marketing site does not ship a light theme.\n- Linear's actual product UI uses a richer color-tag palette (red, orange, yellow, green, blue, purple) for issue priorities and project labels — those colors live in the in-product surfaces shown in mockups.\n- The custom display, text, and mono families are proprietary; an open-source substitute is acceptable.\n",
+                "citation": {
+                  "repository": "VoltAgent/awesome-design-md",
+                  "path": "design-md/linear.app/DESIGN.md",
+                  "lines": [
+                    542,
+                    548
+                  ]
+                },
+                "heading": "Known Gaps"
+              },
+              {
+                "column": 1,
+                "design": "stripe",
+                "status": "missing_evidence"
+              }
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "row": 0,
+            "column": 0,
+            "kind": "source_limitation",
+            "design": "linear.app",
+            "section": "known_gaps",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/linear.app/DESIGN.md",
+              "lines": [
+                543,
+                548
+              ]
+            }
+          },
+          {
+            "row": 0,
+            "column": 1,
+            "kind": "missing_evidence",
+            "design": "stripe",
+            "section": "known_gaps",
+            "available_sections": [
+              "overview",
+              "colors",
+              "colors/brand_accent",
+              "colors/surface"
+            ],
+            "sections_uri": "design://stripe/overview"
+          }
+        ],
+        "truncated": false,
+        "next_cursor": null,
+        "estimated_tokens": 390
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/linear.app/DESIGN.md",
+          "lines": [
+            542,
+            548
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md#L542-L548"
+        },
+        {
+          "path": "design-md/linear.app/DESIGN.md",
+          "lines": [
+            543,
+            548
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md#L543-L548"
+        }
+      ],
+      "content_bytes": 1559,
+      "response_wire_bytes": 1779,
+      "round_trip_ms": 2.639
+    }
+  ],
+  "image": "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437"
+}

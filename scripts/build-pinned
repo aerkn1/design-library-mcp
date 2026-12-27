@@ -1,0 +1,15 @@
+#!/bin/sh
+# Build a complete local image from the revision used in the published evaluation.
+set -eu
+cd "$(dirname "$0")/.."
+
+revision=990a5dcc995de6690a4af28ad65c2cad0b2eb475
+image=design-library-mcp:990a5dcc995d
+mkdir -p build
+run_dir=$(mktemp -d "$PWD/build/pinned.XXXXXX")
+git init --quiet --bare "$run_dir/source.git"
+git -C "$run_dir/source.git" fetch --quiet --depth=1 https://github.com/VoltAgent/awesome-design-md.git "$revision"
+uv run --no-project --isolated --python 3.13.13 --with-requirements requirements-build.txt \
+    python -m design_library.build "$run_dir/source.git" "$run_dir/snapshot" --revision "$revision"
+docker build --target pinned --build-context "collection=$run_dir/snapshot" -t "$image" .
+printf 'Built %s\nSnapshot and build report: %s/snapshot\n' "$image" "$run_dir"

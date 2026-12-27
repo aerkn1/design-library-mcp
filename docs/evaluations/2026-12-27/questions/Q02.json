@@ -1,0 +1,92 @@
+{
+  "id": "Q02",
+  "question": "Which key locates Stripe despite its frontmatter name?",
+  "expected": "The exact directory key is `stripe`. Preserve the displayed name separately.",
+  "observed": "Directory ID stripe; display name Stripi-Inspired-design-analysis, line 3.",
+  "status": "pass",
+  "image_snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "endpoint": "search_designs",
+  "pages": 1,
+  "content_bytes": 645,
+  "response_wire_bytes": 810,
+  "estimated_tokens": 162,
+  "round_trip_ms": 3.406,
+  "baseline_sources_bytes": {},
+  "reduction_percent": null,
+  "mcp_resources_read": [],
+  "source_paths_cited": [
+    "design-md/stripe/DESIGN.md"
+  ],
+  "steps": [
+    {
+      "page_number": 1,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "search_designs",
+          "arguments": {
+            "query": "stripe",
+            "limit": 1
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 43
+      },
+      "response_id": 43,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "design": "stripe",
+            "display_name": "Stripi-Inspired-design-analysis",
+            "surface": "unknown",
+            "matched_field": "design_id",
+            "section": null,
+            "text": "name: Stripi-Inspired-design-analysis",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/stripe/DESIGN.md",
+              "lines": [
+                3,
+                3
+              ]
+            },
+            "sections": [
+              "overview",
+              "colors",
+              "colors/brand_accent",
+              "colors/surface"
+            ],
+            "name_citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/stripe/DESIGN.md",
+              "lines": [
+                3,
+                3
+              ]
+            },
+            "sections_uri": "design://stripe/overview"
+          }
+        ],
+        "gaps": [],
+        "truncated": false,
+        "next_cursor": null,
+        "estimated_tokens": 162
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/stripe/DESIGN.md",
+          "lines": [
+            3,
+            3
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/stripe/DESIGN.md#L3-L3"
+        }
+      ],
+      "content_bytes": 645,
+      "response_wire_bytes": 810,
+      "round_trip_ms": 3.406
+    }
+  ],
+  "image": "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437"
+}

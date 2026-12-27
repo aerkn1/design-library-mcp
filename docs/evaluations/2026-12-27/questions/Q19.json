@@ -1,0 +1,166 @@
+{
+  "id": "Q19",
+  "question": "Can I repeat the same passage and mix two medium spacing values?",
+  "expected": "Return one identical passage and retain both distinct cited values.",
+  "observed": "One Airbnb Search Surface and two separately cited spacing values, 16px and 12px.",
+  "status": "pass",
+  "image_snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "endpoint": "compose_design_context",
+  "pages": 1,
+  "content_bytes": 1379,
+  "response_wire_bytes": 1592,
+  "estimated_tokens": 345,
+  "round_trip_ms": 2.027,
+  "baseline_sources_bytes": {
+    "design-md/airbnb/DESIGN.md": 30517,
+    "design-md/linear.app/DESIGN.md": 24354
+  },
+  "reduction_percent": 97.49,
+  "mcp_resources_read": [],
+  "source_paths_cited": [
+    "design-md/airbnb/DESIGN.md",
+    "design-md/linear.app/DESIGN.md"
+  ],
+  "steps": [
+    {
+      "page_number": 1,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "compose_design_context",
+          "arguments": {
+            "references": [
+              {
+                "design": "airbnb",
+                "components": [
+                  "Search Surface"
+                ]
+              },
+              {
+                "design": "airbnb",
+                "sections": [
+                  "components/search_surface"
+                ]
+              },
+              {
+                "design": "linear.app",
+                "paths": [
+                  [
+                    "spacing",
+                    "md"
+                  ]
+                ]
+              },
+              {
+                "design": "airbnb",
+                "paths": [
+                  [
+                    "spacing",
+                    "md"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 67
+      },
+      "response_id": 67,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "reference": 0,
+            "selection": 0,
+            "design": "airbnb",
+            "section": "components/search_surface",
+            "text": "### Search Surface\n\n**`search-bar-pill`** — The signature global search bar. White fill, 9999px radius, 64px height, 1px hairline 1px-shadow border. Internally divided by vertical hairline rules into `{component.search-field-segment}` cells (Where / When / Who). Each segment holds an uppercase caption label above a placeholder line in `{typography.caption}`.\n\n**`search-orb`** — The circular Rausch orb terminating the right edge of the search bar. 48×48px, fully rounded, white magnifying-glass icon centered. The hottest single color moment on the homepage.\n\n",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/airbnb/DESIGN.md",
+              "lines": [
+                464,
+                469
+              ]
+            },
+            "heading": "Search Surface"
+          },
+          {
+            "reference": 2,
+            "selection": 0,
+            "design": "linear.app",
+            "path": [
+              "spacing",
+              "md"
+            ],
+            "raw": "16px",
+            "unit": "px",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/linear.app/DESIGN.md",
+              "lines": [
+                125,
+                125
+              ]
+            }
+          },
+          {
+            "reference": 3,
+            "selection": 0,
+            "design": "airbnb",
+            "path": [
+              "spacing",
+              "md"
+            ],
+            "raw": "12px",
+            "unit": "px",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/airbnb/DESIGN.md",
+              "lines": [
+                155,
+                155
+              ]
+            }
+          }
+        ],
+        "gaps": [],
+        "omitted": null,
+        "truncated": false,
+        "next_cursor": null,
+        "estimated_tokens": 345
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/airbnb/DESIGN.md",
+          "lines": [
+            155,
+            155
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airbnb/DESIGN.md#L155-L155"
+        },
+        {
+          "path": "design-md/airbnb/DESIGN.md",
+          "lines": [
+            464,
+            469
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airbnb/DESIGN.md#L464-L469"
+        },
+        {
+          "path": "design-md/linear.app/DESIGN.md",
+          "lines": [
+            125,
+            125
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md#L125-L125"
+        }
+      ],
+      "content_bytes": 1379,
+      "response_wire_bytes": 1592,
+      "round_trip_ms": 2.027
+    }
+  ],
+  "image": "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437"
+}

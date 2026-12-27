@@ -1,0 +1,25 @@
+name: Verify MCP server
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.13'
+      - name: Install test dependencies
+        run: python -m pip install -r requirements-test.txt
+      - name: Run fixture suite
+        run: python -m pytest -q tests
+      - name: Build fixture image
+        run: docker build --target fixture -t design-library-mcp:ci .
+      - name: Exercise the offline image through MCP stdio
+        env:
+          FIXTURE_IMAGE: design-library-mcp:ci
+        run: python -m pytest -q tests/test_stdio.py

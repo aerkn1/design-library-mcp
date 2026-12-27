@@ -1,0 +1,332 @@
+{
+  "id": "Q12",
+  "question": "Which marketing references describe a near-black canvas?",
+  "expected": "Search `near-black canvas` with marketing filter. Look for Linear and reject ungrounded surface assignments.",
+  "observed": "Ranked designs: vite, ferrari, hashicorp, linear.app, cursor. Cursor is a relevance miss: its source describes a warm-cream canvas and near-black ink.",
+  "status": "pass",
+  "image_snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "endpoint": "search_designs",
+  "pages": 1,
+  "content_bytes": 4020,
+  "response_wire_bytes": 4491,
+  "estimated_tokens": 1005,
+  "round_trip_ms": 4.138,
+  "baseline_sources_bytes": {},
+  "reduction_percent": null,
+  "mcp_resources_read": [],
+  "source_paths_cited": [
+    "design-md/cursor/DESIGN.md",
+    "design-md/ferrari/DESIGN.md",
+    "design-md/hashicorp/DESIGN.md",
+    "design-md/linear.app/DESIGN.md",
+    "design-md/vite/DESIGN.md"
+  ],
+  "steps": [
+    {
+      "page_number": 1,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "search_designs",
+          "arguments": {
+            "query": "near-black canvas",
+            "surface": "marketing"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 58
+      },
+      "response_id": 58,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "design": "vite",
+            "display_name": "Vite Analysis",
+            "surface": "marketing",
+            "matched_field": "description",
+            "section": null,
+            "text": "\"An analysis of Vite's design language — a dark, ruled marketing page where a near-black canvas is sliced into hairline-framed cells, a grainy electric-violet texture…",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/vite/DESIGN.md",
+              "lines": [
+                7,
+                7
+              ]
+            },
+            "sections": [
+              "overview",
+              "colors",
+              "colors/brand_accent",
+              "colors/surface"
+            ],
+            "name_citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/vite/DESIGN.md",
+              "lines": [
+                3,
+                3
+              ]
+            },
+            "surface_citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/vite/DESIGN.md",
+              "lines": [
+                7,
+                7
+              ]
+            },
+            "sections_uri": "design://vite/overview"
+          },
+          {
+            "design": "ferrari",
+            "display_name": "Ferrari-design-analysis",
+            "surface": "marketing",
+            "matched_field": "description",
+            "section": null,
+            "text": "…The base canvas is **near-black** (`#181818`) holding pure white display type; white-canvas bands appear only inside specific editorial contexts (preowned listings, pricing tables). The single brand…",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/ferrari/DESIGN.md",
+              "lines": [
+                4,
+                4
+              ]
+            },
+            "sections": [
+              "overview",
+              "colors",
+              "colors/brand_accent",
+              "colors/surface"
+            ],
+            "name_citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/ferrari/DESIGN.md",
+              "lines": [
+                3,
+                3
+              ]
+            },
+            "surface_citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/ferrari/DESIGN.md",
+              "lines": [
+                4,
+                4
+              ]
+            },
+            "sections_uri": "design://ferrari/overview"
+          },
+          {
+            "design": "hashicorp",
+            "display_name": "HashiCorp-design-analysis",
+            "surface": "marketing",
+            "matched_field": "description",
+            "section": null,
+            "text": "\"An enterprise-infrastructure marketing canvas built around a near-black ground (#000000) and a system of per-product accent colors — Terraform purple, Vault yellow, Consul pink, Waypoint cyan…",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/hashicorp/DESIGN.md",
+              "lines": [
+                4,
+                4
+              ]
+            },
+            "sections": [
+              "overview",
+              "colors",
+              "colors/brand_accent",
+              "colors/surface"
+            ],
+            "name_citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/hashicorp/DESIGN.md",
+              "lines": [
+                3,
+                3
+              ]
+            },
+            "surface_citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/hashicorp/DESIGN.md",
+              "lines": [
+                4,
+                4
+              ]
+            },
+            "sections_uri": "design://hashicorp/overview"
+          },
+          {
+            "design": "linear.app",
+            "display_name": "Linear-design-analysis",
+            "surface": "marketing",
+            "matched_field": "description",
+            "section": null,
+            "text": "\"A near-black product-focused marketing canvas built around #010102 (the deepest dark surface of any tool in this collection), light gray text (#f7f8f8), and the signature Linear…",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/linear.app/DESIGN.md",
+              "lines": [
+                4,
+                4
+              ]
+            },
+            "sections": [
+              "overview",
+              "colors",
+              "colors/brand_accent",
+              "colors/surface"
+            ],
+            "name_citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/linear.app/DESIGN.md",
+              "lines": [
+                3,
+                3
+              ]
+            },
+            "surface_citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/linear.app/DESIGN.md",
+              "lines": [
+                4,
+                4
+              ]
+            },
+            "sections_uri": "design://linear.app/overview"
+          },
+          {
+            "design": "cursor",
+            "display_name": "Cursor-design-analysis",
+            "surface": "marketing",
+            "matched_field": "description",
+            "section": null,
+            "text": "…developer-tools brand with a warm-cream editorial canvas (`#f7f7f4`) instead of the typical dark IDE atmosphere. Near-black warm ink (`#26251e`) carries body and display alike — display…",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/cursor/DESIGN.md",
+              "lines": [
+                4,
+                4
+              ]
+            },
+            "sections": [
+              "overview",
+              "colors",
+              "colors/brand_accent",
+              "colors/surface"
+            ],
+            "name_citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/cursor/DESIGN.md",
+              "lines": [
+                3,
+                3
+              ]
+            },
+            "surface_citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/cursor/DESIGN.md",
+              "lines": [
+                4,
+                4
+              ]
+            },
+            "sections_uri": "design://cursor/overview"
+          }
+        ],
+        "gaps": [],
+        "truncated": false,
+        "next_cursor": null,
+        "estimated_tokens": 1005
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/cursor/DESIGN.md",
+          "lines": [
+            3,
+            3
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/cursor/DESIGN.md#L3-L3"
+        },
+        {
+          "path": "design-md/cursor/DESIGN.md",
+          "lines": [
+            4,
+            4
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/cursor/DESIGN.md#L4-L4"
+        },
+        {
+          "path": "design-md/ferrari/DESIGN.md",
+          "lines": [
+            3,
+            3
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/ferrari/DESIGN.md#L3-L3"
+        },
+        {
+          "path": "design-md/ferrari/DESIGN.md",
+          "lines": [
+            4,
+            4
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/ferrari/DESIGN.md#L4-L4"
+        },
+        {
+          "path": "design-md/hashicorp/DESIGN.md",
+          "lines": [
+            3,
+            3
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/hashicorp/DESIGN.md#L3-L3"
+        },
+        {
+          "path": "design-md/hashicorp/DESIGN.md",
+          "lines": [
+            4,
+            4
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/hashicorp/DESIGN.md#L4-L4"
+        },
+        {
+          "path": "design-md/linear.app/DESIGN.md",
+          "lines": [
+            3,
+            3
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md#L3-L3"
+        },
+        {
+          "path": "design-md/linear.app/DESIGN.md",
+          "lines": [
+            4,
+            4
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md#L4-L4"
+        },
+        {
+          "path": "design-md/vite/DESIGN.md",
+          "lines": [
+            3,
+            3
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/vite/DESIGN.md#L3-L3"
+        },
+        {
+          "path": "design-md/vite/DESIGN.md",
+          "lines": [
+            7,
+            7
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/vite/DESIGN.md#L7-L7"
+        }
+      ],
+      "content_bytes": 4020,
+      "response_wire_bytes": 4491,
+      "round_trip_ms": 4.138
+    }
+  ],
+  "image": "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437"
+}

@@ -1,0 +1,139 @@
+{
+  "id": "Q10",
+  "question": "Which reference matches the exact ID linear.app?",
+  "expected": "Linear first, with no duplicate hit for the same ID.",
+  "observed": "Ranked designs: linear.app, raycast.",
+  "status": "pass",
+  "image_snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "endpoint": "search_designs",
+  "pages": 1,
+  "content_bytes": 1335,
+  "response_wire_bytes": 1563,
+  "estimated_tokens": 334,
+  "round_trip_ms": 2.968,
+  "baseline_sources_bytes": {},
+  "reduction_percent": null,
+  "mcp_resources_read": [],
+  "source_paths_cited": [
+    "design-md/linear.app/DESIGN.md",
+    "design-md/raycast/DESIGN.md"
+  ],
+  "steps": [
+    {
+      "page_number": 1,
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "search_designs",
+          "arguments": {
+            "query": "linear.app"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 56
+      },
+      "response_id": 56,
+      "response_content": {
+        "snapshot": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+        "items": [
+          {
+            "design": "linear.app",
+            "display_name": "Linear-design-analysis",
+            "surface": "marketing",
+            "matched_field": "design_id",
+            "section": null,
+            "text": "name: Linear-design-analysis",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/linear.app/DESIGN.md",
+              "lines": [
+                3,
+                3
+              ]
+            },
+            "sections": [
+              "overview",
+              "colors",
+              "colors/brand_accent",
+              "colors/surface"
+            ],
+            "name_citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/linear.app/DESIGN.md",
+              "lines": [
+                3,
+                3
+              ]
+            },
+            "surface_citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/linear.app/DESIGN.md",
+              "lines": [
+                4,
+                4
+              ]
+            },
+            "sections_uri": "design://linear.app/overview"
+          },
+          {
+            "design": "raycast",
+            "display_name": "raycast",
+            "surface": "unknown",
+            "matched_field": "body",
+            "section": "elevation/decorative_depth",
+            "text": "…These ARE the brand decoration.\n- **App icon tiles** — small 48–64px rounded-corner tiles displaying real app icons (Slack, Spotify, Figma, Notion, Linear, Hacker News) inside store and…",
+            "citation": {
+              "repository": "VoltAgent/awesome-design-md",
+              "path": "design-md/raycast/DESIGN.md",
+              "lines": [
+                449,
+                453
+              ]
+            },
+            "sections": [
+              "elevation/decorative_depth",
+              "overview",
+              "colors",
+              "colors/brand_accent"
+            ],
+            "sections_uri": "design://raycast/overview"
+          }
+        ],
+        "gaps": [],
+        "truncated": false,
+        "next_cursor": null,
+        "estimated_tokens": 334
+      },
+      "sources_cited": [
+        {
+          "path": "design-md/linear.app/DESIGN.md",
+          "lines": [
+            3,
+            3
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md#L3-L3"
+        },
+        {
+          "path": "design-md/linear.app/DESIGN.md",
+          "lines": [
+            4,
+            4
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md#L4-L4"
+        },
+        {
+          "path": "design-md/raycast/DESIGN.md",
+          "lines": [
+            449,
+            453
+          ],
+          "source": "https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/raycast/DESIGN.md#L449-L453"
+        }
+      ],
+      "content_bytes": 1335,
+      "response_wire_bytes": 1563,
+      "round_trip_ms": 2.968
+    }
+  ],
+  "image": "sha256:aec930f16b8ef03417f43f6543a7f4429d4d8357a9ddcdcf1375a0b68763a437"
+}
